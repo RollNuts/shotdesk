@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Shotdesk　カット準備室</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#70dac9"/><path d="M6 8h14M6 13h9M6 18h4" stroke="#122432" stroke-width="2.25" stroke-linecap="round"/></svg>Shotdesk</div>
+  <span class="local">ローカル編集</span><div class="grow"></div>
+  <button id="clear" class="ghost">新規</button>
+  <label class="button ghost">開く<input id="loadProject" class="upload" type="file" accept=".json,application/json"></label>
+  <button id="saveProject" class="accent">作業を保存</button>
+</header>
+<div class="shell">
+<aside>
+  <div class="rail-title"><small>カット一覧</small><span id="count"></span></div>
+  <div class="row"><button id="copyCut" class="wide">＋ 複製して作成</button></div>
+  <input type="search" id="search" placeholder="番号か題名で検索" aria-label="カットを検索">
+  <nav id="list" aria-label="カット一覧"></nav>
+  <div class="pages" id="pages" hidden><button id="prevPage">前</button><small id="pageNum"></small><button id="nextPage">次</button></div>
+  <div class="side-bottom">
+    <button class="solid wide" id="transfer" disabled>元絵入りHTMLを保存</button>
+    <button id="example" class="wide">入力ひな形を保存</button>
+    <label class="button wide">表から一括追加<input class="upload" type="file" id="tableFile" accept=".tsv,text/tab-separated-values"></label>
+    <button id="exportAll" class="wide">全件を文書に保存</button>
+    <button id="snapshot" class="wide">比較用の一覧を保存</button>
+    <label class="button wide">前の一覧と比較<input class="upload" type="file" id="compare" accept=".json,application/json"></label>
+    <p id="diffNote">比較すると、変更したカットだけをまとめて書き出せます。</p>
+  </div>
+</aside>
+<main>
+  <div id="notice" role="status" aria-live="polite">元絵はこの端末で照合します。通信、投稿、画像や動画の生成は行いません。</div>
+  <div class="heading"><div><div class="kicker" id="work"></div><h1 id="heading">新しいカット</h1></div><span id="badge"></span></div>
+  <div class="layout">
+  <section>
+    <div class="sectionTitle"><h2><span>01</span> 人物を合わせる</h2><button id="pin" class="mini" disabled>この2枚を登録</button></div>
+    <div class="images">
+      <label class="frame front"><span class="fallback">正面を選ぶ</span><img id="front" hidden alt="正面の元絵"><input class="upload" id="frontFile" type="file" accept="image/png,image/jpeg"></label>
+      <label class="frame sheet"><span class="fallback">角度資料を選ぶ</span><img id="sheet" hidden alt="横顔と背面の元絵"><input class="upload" id="sheetFile" type="file" accept="image/png,image/jpeg"></label>
+    </div>
+    <div class="refs" id="refText"></div>
+    <div class="refs" id="handoff" hidden></div>
+    <button class="mini" id="restore" hidden>内蔵の元絵に戻す</button>
+    <details id="common">
+      <summary>作品と人物の共通設定</summary>
+      <div class="fields">
+      <label>作品名<input id="title" maxlength="90" placeholder="短い作品名"></label>
+      <label>姿と衣装<textarea id="identity" rows="3" maxlength="1000" placeholder="同じ人物と分かる顔、髪、衣装の特徴"></textarea></label>
+      <label>画角と舞台<textarea id="camera" rows="2" maxlength="500" placeholder="画角・カメラの距離・時刻"></textarea></label>
+      <label>共通の注意点<textarea id="rules" rows="2" maxlength="600" placeholder="変えないもの、避けたい表現"></textarea></label>
+      </div>
+    </details>
+    <div class="sectionTitle"><h2><span>02</span> 一つの場面を決める</h2><button class="mini" id="removeCut" disabled>削除</button></div>
+    <div class="fields">
+      <div class="row ids">
+        <label>カットID<input id="id" maxlength="40" spellcheck="false"></label>
+        <label>題名<input id="name" maxlength="80" placeholder="このカットの見せ場"></label>
+        <label>秒数<input id="seconds" type="number" min="0.001" max="30" step="0.001"></label>
+      </div>
+      <label>このカットの画角と舞台 <small>空欄なら共通設定を使用</small><textarea id="shotCamera" rows="2" maxlength="500" placeholder="共通の画角と舞台を使用"></textarea></label>
+      <label>0.00秒の開始画<textarea id="first" rows="2" maxlength="900" placeholder="動き出す前の構図、人物の向き、画面の状態"></textarea></label>
+      <label>元絵と見比べるところ<textarea id="look" rows="2" maxlength="400" placeholder="顔や衣装の形、左右が分かる目印"></textarea></label>
+      <label>秒表 <small>秒数と動きを1行ずつ</small><textarea class="timeline" id="beats" rows="6" maxlength="6000" placeholder="0.40 右足で踏み込む&#10;1.10 左へ振り向く"></textarea></label>
+      <label>途中の目標画 <small>比較専用</small><textarea id="target" rows="2" maxlength="600" placeholder="最も見せたい瞬間。空欄でも構いません"></textarea></label>
+    </div>
+  </section>
+  <section class="inspection">
+    <h2><span>03</span> 開始画を確かめる</h2>
+    <label class="frame stage">
+      <span class="fallback"><b>0.00 s</b>開始画を1枚選ぶ<small>JPEG / PNG　12 MiB まで</small></span>
+      <img id="frame" hidden alt="動画用の開始画">
+      <input class="upload" id="frameFile" type="file" accept="image/png,image/jpeg">
+    </label>
+    <div class="refs" id="frameNote"></div>
+    <fieldset id="gates" disabled>
+      <legend>保存前の確認</legend>
+      <label><input type="checkbox" id="looksOk">元絵と同じ人物・衣装に見える</label>
+      <label><input type="checkbox" id="startOk">開始時の向きと構図が合っている</label>
+      <label><input type="checkbox" id="roleOk">途中の目標画と取り違えていない</label>
+      <button id="approve" disabled class="solid wide">この開始画を承認</button>
+    </fieldset>
+    <h2><span>04</span> 文面を取り出す</h2>
+    <div class="tabs">
+      <button id="still" aria-pressed="true">開始画</button>
+      <button id="video" aria-pressed="false">動画</button>
+      <button id="record" aria-pressed="false">検品票</button>
+    </div>
+    <textarea id="result" rows="10" aria-label="取り出す文章" readonly></textarea>
+    <div class="row"><button class="solid" id="copyText">コピー</button><button id="saveCut" class="grow">検品票を保存</button></div>
+    <p id="help"></p>
+  </section>
+  </div>
+  <footer>JSONは設定と承認記録だけを保存します。元絵入りHTMLは本人用です。開始画は別に保管し、端末を替えたら選び直してください。</footer>
+</main>
+</div>
+<noscript>JavaScriptを使用できるブラウザで開いてください。</noscript>
+<script id="seed" type="application/json"><!--SEED--></script>
+<script>/*CORE*/</script>
+<script>/*EDITOR*/</script>
+</body>
+</html>

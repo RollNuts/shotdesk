@@ -1,0 +1,12 @@
+# Keep working images, owner HTML, manifests and exports local.
+*
+!.gitignore
+!README.md
+!batch.cjs
+!bench.cjs
+!editor.js
+!page.html
+!shotdesk.js
+!style.css
+!test.cjs
+!review.cjs

@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Shotdesk　カット準備室</title>
+<style>*{box-sizing:border-box}
+:root{--navy:#132333;--ink:#182c39;--line:#d8e0e2;--muted:#506572;--green:#116b63;--wash:#edf7f3;--tint:#70dac9;--paper:#f7f9f9}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Yu Gothic UI","Hiragino Sans",sans-serif}
+[hidden]{display:none!important}
+button,.button,textarea,input{font:inherit;color:inherit}
+button,.button{display:inline-flex;position:relative;align-items:center;justify-content:center;min-height:38px;border-radius:6px;border:1px solid #c8d4d8;background:#fff;padding:7px 13px;font-size:13px;line-height:1.4;font-weight:650;cursor:pointer}
+button:disabled,label:has(input:disabled){cursor:default;opacity:.58}
+button:hover:enabled,.button:hover{border-color:#149587;color:#136d64}
+button:focus-visible,input:focus-visible,textarea:focus-visible,label:has(.upload:focus-visible),summary:focus-visible{outline:3px solid #11988a;outline-offset:3px}
+button.solid{background:#11685f;color:#fff;border-color:transparent}
+button.solid:hover:enabled{background:#0c4945;color:white}
+.wide{width:100%}.grow{flex:1}
+header,.brand,.row,.tabs,.sectionTitle,.heading,.rail-title{display:flex;align-items:center;gap:10px}
+header{background:var(--navy);color:white;padding:14px 3vw;gap:11px}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.02em}
+.ghost{background:none;border-color:#476071;color:#f6fbfc}
+.ghost:hover:enabled,.button.ghost:hover{color:var(--tint)}
+.accent{background:var(--tint);color:#122432;border-color:transparent}
+button.accent:hover:enabled{background:#b8f2e7;color:#172630}
+.local{font-size:12px;color:#bed1d9;border-left:1px solid #496074;padding-left:15px;margin-left:4px}
+.shell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:calc(100vh - 67px);max-width:1700px;margin:auto}
+aside{padding:26px 16px;background:#eef2f3;border-right:1px solid var(--line);min-width:0}
+.rail-title,.sectionTitle,.heading{justify-content:space-between}
+.rail-title{margin:0 2px 16px;letter-spacing:.07em;font-weight:650}
+#count{font-size:12px}
+#search{margin-top:12px;min-height:34px;font-size:13px}
+nav{margin-top:13px;display:grid;gap:4px;max-height:50vh;overflow:auto}
+nav button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent;min-width:0;padding:11px 12px}
+nav button[aria-current=true]{background:white;border-color:#b9d4d1;box-shadow:inset 3px 0 #178579}
+nav small{display:block;font:600 11px/1.9 ui-monospace,SFMono-Regular,monospace;color:var(--green)}
+nav strong,nav small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.pages{display:flex;justify-content:space-between;align-items:center;gap:6px;grid-column:1/-1;margin-top:8px}
+.pages button{min-height:28px;padding:5px 12px}
+.side-bottom{display:grid;gap:8px;border-top:1px solid #cfdbde;padding-top:18px;margin-top:24px}
+main{min-width:0;padding:22px clamp(18px,3.4vw,50px)}
+#notice,#badge{font-size:12px}
+#notice{color:#344c5a;margin-bottom:22px;line-height:1.65;overflow-wrap:anywhere}
+#notice.problem{color:#9b3b20;font-weight:600}
+#badge{border-radius:5px;background:#e4edf0;color:#405766;font-weight:650;padding:5px 11px;flex-shrink:0}
+#badge[data-state=ready]{background:#d6f3e9;color:#04574f}
+#badge[data-state=stale],#badge[data-state=missing]{background:#fff0d4;color:#825a1e}
+.heading>div{min-width:0}.kicker{overflow-wrap:anywhere;color:var(--green);letter-spacing:.07em;font-size:12px;font-weight:700}
+h1{font-size:clamp(23px,2.2vw,32px);line-height:1.36;letter-spacing:-.025em;margin:4px 0;overflow-wrap:anywhere}
+.heading{border-bottom:1px solid var(--line);padding-bottom:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(275px,1fr);gap:clamp(22px,3vw,48px)}
+section{min-width:0}
+h2{margin:25px 0 14px;font-size:16px;line-height:1.45;letter-spacing:.025em}
+h2 span{color:var(--green);font:600 12px ui-monospace,monospace;margin-right:9px}
+.mini{font-size:12px;min-height:30px;padding:5px 8px;margin-top:10px}
+.images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px}
+.frame{min-width:0;background:#edf1f3;display:flex;position:relative;align-items:center;justify-content:center;border:1px dashed #9eb4bd;cursor:pointer;border-radius:7px;overflow:hidden;min-height:132px}
+.frame:has(img:not([hidden])){border:1px solid #d4dce0;background:#efefef}
+.frame:hover{border-color:var(--green)}
+.front{aspect-ratio:2/3}.sheet{aspect-ratio:2/1}
+.frame img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;background:#efefef}
+.upload{position:absolute;opacity:0;width:1px;height:1px;padding:0;overflow:hidden}
+.stage{aspect-ratio:16/9;background:#e8eff2}
+.fallback{color:#496172;text-align:center;font-weight:600;font-size:12px;display:grid;padding:9px}
+.fallback b{color:var(--green);font:540 28px ui-monospace,monospace;letter-spacing:-.07em;margin-bottom:9px}
+.refs{margin:10px 0 14px;white-space:pre-line;font:12px/1.75 ui-monospace,SFMono-Regular,monospace;color:#425967;overflow-wrap:anywhere}
+details{background:white;border:1px solid var(--line);border-radius:7px;padding:12px 15px}
+summary{font-size:13px;font-weight:640;cursor:pointer}
+details[open] summary{margin-bottom:14px}
+.fields{display:grid;gap:14px}
+.fields>label,.ids label{min-width:0;display:grid;gap:5px;color:#314652;font-weight:650;font-size:13px}
+.fields label:has(small){display:block}
+small,p,footer{color:var(--muted);font-size:12px}
+.fields small{font-weight:400;margin-left:5px}
+input:not(.upload,[type=checkbox]),textarea{padding:8px 10px;border:1px solid #c7d4d8;background:white;border-radius:6px;width:100%;font-weight:400;font-size:14px;line-height:1.65;color:var(--ink);min-width:0}
+textarea{display:block;resize:vertical}
+label:has(small)>textarea{margin-top:5px}
+.fields input:read-only,.fields textarea:read-only{background:#f0f4f5}
+.ids{display:grid;grid-template-columns:1fr 2.45fr 80px;align-items:end}
+.timeline{font-variant-numeric:tabular-nums}
+fieldset{padding:12px 14px 15px;border:1px solid var(--line);background:white;border-radius:7px;margin:16px 0 24px;min-width:0}
+fieldset label{cursor:pointer;display:flex;align-items:center;gap:9px;margin:6px 0;font-size:13px}
+fieldset button{margin-top:9px}
+input[type=checkbox]{width:17px;height:17px;accent-color:#12786a;flex-shrink:0}
+legend{font-size:12px;color:#435962;font-weight:600}
+.tabs{gap:3px;background:#e4ebee;padding:3px;border-radius:6px}
+.tabs button{border:0;background:none;flex:1;min-height:33px;font-size:13px;padding:4px 0}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #1e415221;color:var(--green)}
+#result{margin:12px 0 10px;font-size:13px;line-height:1.7;background:#fff}
+#help{min-height:2em}
+p,footer{margin:6px 0 0;line-height:1.75}
+footer{border-top:1px solid var(--line);margin-top:27px;padding-top:14px}
+@media(max-width:1080px){.shell{grid-template-columns:180px minmax(0,1fr)}.layout{gap:18px}.ids{grid-template-columns:1fr 1.8fr 70px}main{padding:19px}aside{padding:20px 12px}}
+@media(max-width:930px){.shell{display:block}aside{display:grid;grid-template-columns:auto auto 1fr;gap:11px;padding:13px 18px;align-items:center}.rail-title,#search,nav,.side-bottom{margin:0}nav,.side-bottom{grid-column:1/-1;display:flex;overflow:auto;max-height:170px}.side-bottom{padding-top:10px;flex-wrap:wrap}.side-bottom .wide{width:auto;min-height:32px;font-size:12px}nav button{min-width:138px;width:160px}.side-bottom p{flex-basis:100%;margin:0}.layout{grid-template-columns:minmax(0,1.25fr) minmax(255px,1fr)}}
+@media(max-width:720px){header{padding:12px;gap:6px}.brand{font-size:17px;gap:6px}.brand svg{width:21px}.local{display:none}.layout{display:block}.side-bottom .wide,.button,button{font-size:12px;padding:6px 8px}.rail-title{display:none}aside{grid-template-columns:1fr 1fr;padding:12px}.frame{min-height:105px}.images{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.images .sheet{aspect-ratio:auto}main{padding:14px}#notice{margin-bottom:10px}h2{margin-top:18px}.ids{gap:6px}input:not(.upload,[type=checkbox]),textarea{font-size:16px}.stage{min-height:180px}}
+@media(max-width:400px){.brand svg{display:none}.brand{font-size:16px}.ids{grid-template-columns:1fr 1.5fr 70px}.fields input{padding:6px}.side-bottom .wide{flex-grow:1}}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#70dac9"/><path d="M6 8h14M6 13h9M6 18h4" stroke="#122432" stroke-width="2.25" stroke-linecap="round"/></svg>Shotdesk</div>
+  <span class="local">ローカル編集</span><div class="grow"></div>
+  <button id="clear" class="ghost">新規</button>
+  <label class="button ghost">開く<input id="loadProject" class="upload" type="file" accept=".json,application/json"></label>
+  <button id="saveProject" class="accent">作業を保存</button>
+</header>
+<div class="shell">
+<aside>
+  <div class="rail-title"><small>カット一覧</small><span id="count"></span></div>
+  <div class="row"><button id="copyCut" class="wide">＋ 複製して作成</button></div>
+  <input type="search" id="search" placeholder="番号か題名で検索" aria-label="カットを検索">
+  <nav id="list" aria-label="カット一覧"></nav>
+  <div class="pages" id="pages" hidden><button id="prevPage">前</button><small id="pageNum"></small><button id="nextPage">次</button></div>
+  <div class="side-bottom">
+    <button class="solid wide" id="transfer" disabled>元絵入りHTMLを保存</button>
+    <button id="example" class="wide">入力ひな形を保存</button>
+    <label class="button wide">表から一括追加<input class="upload" type="file" id="tableFile" accept=".tsv,text/tab-separated-values"></label>
+    <button id="exportAll" class="wide">全件を文書に保存</button>
+    <button id="snapshot" class="wide">比較用の一覧を保存</button>
+    <label class="button wide">前の一覧と比較<input class="upload" type="file" id="compare" accept=".json,application/json"></label>
+    <p id="diffNote">比較すると、変更したカットだけをまとめて書き出せます。</p>
+  </div>
+</aside>
+<main>
+  <div id="notice" role="status" aria-live="polite">元絵はこの端末で照合します。通信、投稿、画像や動画の生成は行いません。</div>
+  <div class="heading"><div><div class="kicker" id="work"></div><h1 id="heading">新しいカット</h1></div><span id="badge"></span></div>
+  <div class="layout">
+  <section>
+    <div class="sectionTitle"><h2><span>01</span> 人物を合わせる</h2><button id="pin" class="mini" disabled>この2枚を登録</button></div>
+    <div class="images">
+      <label class="frame front"><span class="fallback">正面を選ぶ</span><img id="front" hidden alt="正面の元絵"><input class="upload" id="frontFile" type="file" accept="image/png,image/jpeg"></label>
+      <label class="frame sheet"><span class="fallback">角度資料を選ぶ</span><img id="sheet" hidden alt="横顔と背面の元絵"><input class="upload" id="sheetFile" type="file" accept="image/png,image/jpeg"></label>
+    </div>
+    <div class="refs" id="refText"></div>
+    <div class="refs" id="handoff" hidden></div>
+    <button class="mini" id="restore" hidden>内蔵の元絵に戻す</button>
+    <details id="common">
+      <summary>作品と人物の共通設定</summary>
+      <div class="fields">
+      <label>作品名<input id="title" maxlength="90" placeholder="短い作品名"></label>
+      <label>姿と衣装<textarea id="identity" rows="3" maxlength="1000" placeholder="同じ人物と分かる顔、髪、衣装の特徴"></textarea></label>
+      <label>画角と舞台<textarea id="camera" rows="2" maxlength="500" placeholder="画角・カメラの距離・時刻"></textarea></label>
+      <label>共通の注意点<textarea id="rules" rows="2" maxlength="600" placeholder="変えないもの、避けたい表現"></textarea></label>
+      </div>
+    </details>
+    <div class="sectionTitle"><h2><span>02</span> 一つの場面を決める</h2><button class="mini" id="removeCut" disabled>削除</button></div>
+    <div class="fields">
+      <div class="row ids">
+        <label>カットID<input id="id" maxlength="40" spellcheck="false"></label>
+        <label>題名<input id="name" maxlength="80" placeholder="このカットの見せ場"></label>
+        <label>秒数<input id="seconds" type="number" min="0.001" max="30" step="0.001"></label>
+      </div>
+      <label>このカットの画角と舞台 <small>空欄なら共通設定を使用</small><textarea id="shotCamera" rows="2" maxlength="500" placeholder="共通の画角と舞台を使用"></textarea></label>
+      <label>0.00秒の開始画<textarea id="first" rows="2" maxlength="900" placeholder="動き出す前の構図、人物の向き、画面の状態"></textarea></label>
+      <label>元絵と見比べるところ<textarea id="look" rows="2" maxlength="400" placeholder="顔や衣装の形、左右が分かる目印"></textarea></label>
+      <label>秒表 <small>秒数と動きを1行ずつ</small><textarea class="timeline" id="beats" rows="6" maxlength="6000" placeholder="0.40 右足で踏み込む&#10;1.10 左へ振り向く"></textarea></label>
+      <label>途中の目標画 <small>比較専用</small><textarea id="target" rows="2" maxlength="600" placeholder="最も見せたい瞬間。空欄でも構いません"></textarea></label>
+    </div>
+  </section>
+  <section class="inspection">
+    <h2><span>03</span> 開始画を確かめる</h2>
+    <label class="frame stage">
+      <span class="fallback"><b>0.00 s</b>開始画を1枚選ぶ<small>JPEG / PNG　12 MiB まで</small></span>
+      <img id="frame" hidden alt="動画用の開始画">
+      <input class="upload" id="frameFile" type="file" accept="image/png,image/jpeg">
+    </label>
+    <div class="refs" id="frameNote"></div>
+    <fieldset id="gates" disabled>
+      <legend>保存前の確認</legend>
+      <label><input type="checkbox" id="looksOk">元絵と同じ人物・衣装に見える</label>
+      <label><input type="checkbox" id="startOk">開始時の向きと構図が合っている</label>
+      <label><input type="checkbox" id="roleOk">途中の目標画と取り違えていない</label>
+      <button id="approve" disabled class="solid wide">この開始画を承認</button>
+    </fieldset>
+    <h2><span>04</span> 文面を取り出す</h2>
+    <div class="tabs">
+      <button id="still" aria-pressed="true">開始画</button>
+      <button id="video" aria-pressed="false">動画</button>
+      <button id="record" aria-pressed="false">検品票</button>
+    </div>
+    <textarea id="result" rows="10" aria-label="取り出す文章" readonly></textarea>
+    <div class="row"><button class="solid" id="copyText">コピー</button><button id="saveCut" class="grow">検品票を保存</button></div>
+    <p id="help"></p>
+  </section>
+  </div>
+  <footer>JSONは設定と承認記録だけを保存します。元絵入りHTMLは本人用です。開始画は別に保管し、端末を替えたら選び直してください。</footer>
+</main>
+</div>
+<noscript>JavaScriptを使用できるブラウザで開いてください。</noscript>
+<script id="seed" type="application/json">{"shell":"\u003c!doctype html\u003e\n\u003chtml lang=\"ja\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; connect-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; form-action 'none'; base-uri 'none'\"\u003e\n\u003ctitle\u003eShotdesk　カット準備室\u003c/title\u003e\n\u003cstyle\u003e*{box-sizing:border-box}\n:root{--navy:#132333;--ink:#182c39;--line:#d8e0e2;--muted:#506572;--green:#116b63;--wash:#edf7f3;--tint:#70dac9;--paper:#f7f9f9}\nbody{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,\"Yu Gothic UI\",\"Hiragino Sans\",sans-serif}\n[hidden]{display:none!important}\nbutton,.button,textarea,input{font:inherit;color:inherit}\nbutton,.button{display:inline-flex;position:relative;align-items:center;justify-content:center;min-height:38px;border-radius:6px;border:1px solid #c8d4d8;background:#fff;padding:7px 13px;font-size:13px;line-height:1.4;font-weight:650;cursor:pointer}\nbutton:disabled,label:has(input:disabled){cursor:default;opacity:.58}\nbutton:hover:enabled,.button:hover{border-color:#149587;color:#136d64}\nbutton:focus-visible,input:focus-visible,textarea:focus-visible,label:has(.upload:focus-visible),summary:focus-visible{outline:3px solid #11988a;outline-offset:3px}\nbutton.solid{background:#11685f;color:#fff;border-color:transparent}\nbutton.solid:hover:enabled{background:#0c4945;color:white}\n.wide{width:100%}.grow{flex:1}\nheader,.brand,.row,.tabs,.sectionTitle,.heading,.rail-title{display:flex;align-items:center;gap:10px}\nheader{background:var(--navy);color:white;padding:14px 3vw;gap:11px}\n.brand{font-size:21px;font-weight:720;letter-spacing:-.02em}\n.ghost{background:none;border-color:#476071;color:#f6fbfc}\n.ghost:hover:enabled,.button.ghost:hover{color:var(--tint)}\n.accent{background:var(--tint);color:#122432;border-color:transparent}\nbutton.accent:hover:enabled{background:#b8f2e7;color:#172630}\n.local{font-size:12px;color:#bed1d9;border-left:1px solid #496074;padding-left:15px;margin-left:4px}\n.shell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:calc(100vh - 67px);max-width:1700px;margin:auto}\naside{padding:26px 16px;background:#eef2f3;border-right:1px solid var(--line);min-width:0}\n.rail-title,.sectionTitle,.heading{justify-content:space-between}\n.rail-title{margin:0 2px 16px;letter-spacing:.07em;font-weight:650}\n#count{font-size:12px}\n#search{margin-top:12px;min-height:34px;font-size:13px}\nnav{margin-top:13px;display:grid;gap:4px;max-height:50vh;overflow:auto}\nnav button{display:block;width:100%;text-align:left;background:transparent;border-color:transparent;min-width:0;padding:11px 12px}\nnav button[aria-current=true]{background:white;border-color:#b9d4d1;box-shadow:inset 3px 0 #178579}\nnav small{display:block;font:600 11px/1.9 ui-monospace,SFMono-Regular,monospace;color:var(--green)}\nnav strong,nav small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}\n.pages{display:flex;justify-content:space-between;align-items:center;gap:6px;grid-column:1/-1;margin-top:8px}\n.pages button{min-height:28px;padding:5px 12px}\n.side-bottom{display:grid;gap:8px;border-top:1px solid #cfdbde;padding-top:18px;margin-top:24px}\nmain{min-width:0;padding:22px clamp(18px,3.4vw,50px)}\n#notice,#badge{font-size:12px}\n#notice{color:#344c5a;margin-bottom:22px;line-height:1.65;overflow-wrap:anywhere}\n#notice.problem{color:#9b3b20;font-weight:600}\n#badge{border-radius:5px;background:#e4edf0;color:#405766;font-weight:650;padding:5px 11px;flex-shrink:0}\n#badge[data-state=ready]{background:#d6f3e9;color:#04574f}\n#badge[data-state=stale],#badge[data-state=missing]{background:#fff0d4;color:#825a1e}\n.heading\u003ediv{min-width:0}.kicker{overflow-wrap:anywhere;color:var(--green);letter-spacing:.07em;font-size:12px;font-weight:700}\nh1{font-size:clamp(23px,2.2vw,32px);line-height:1.36;letter-spacing:-.025em;margin:4px 0;overflow-wrap:anywhere}\n.heading{border-bottom:1px solid var(--line);padding-bottom:18px}\n.layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(275px,1fr);gap:clamp(22px,3vw,48px)}\nsection{min-width:0}\nh2{margin:25px 0 14px;font-size:16px;line-height:1.45;letter-spacing:.025em}\nh2 span{color:var(--green);font:600 12px ui-monospace,monospace;margin-right:9px}\n.mini{font-size:12px;min-height:30px;padding:5px 8px;margin-top:10px}\n.images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px}\n.frame{min-width:0;background:#edf1f3;display:flex;position:relative;align-items:center;justify-content:center;border:1px dashed #9eb4bd;cursor:pointer;border-radius:7px;overflow:hidden;min-height:132px}\n.frame:has(img:not([hidden])){border:1px solid #d4dce0;background:#efefef}\n.frame:hover{border-color:var(--green)}\n.front{aspect-ratio:2/3}.sheet{aspect-ratio:2/1}\n.frame img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;background:#efefef}\n.upload{position:absolute;opacity:0;width:1px;height:1px;padding:0;overflow:hidden}\n.stage{aspect-ratio:16/9;background:#e8eff2}\n.fallback{color:#496172;text-align:center;font-weight:600;font-size:12px;display:grid;padding:9px}\n.fallback b{color:var(--green);font:540 28px ui-monospace,monospace;letter-spacing:-.07em;margin-bottom:9px}\n.refs{margin:10px 0 14px;white-space:pre-line;font:12px/1.75 ui-monospace,SFMono-Regular,monospace;color:#425967;overflow-wrap:anywhere}\ndetails{background:white;border:1px solid var(--line);border-radius:7px;padding:12px 15px}\nsummary{font-size:13px;font-weight:640;cursor:pointer}\ndetails[open] summary{margin-bottom:14px}\n.fields{display:grid;gap:14px}\n.fields\u003elabel,.ids label{min-width:0;display:grid;gap:5px;color:#314652;font-weight:650;font-size:13px}\n.fields label:has(small){display:block}\nsmall,p,footer{color:var(--muted);font-size:12px}\n.fields small{font-weight:400;margin-left:5px}\ninput:not(.upload,[type=checkbox]),textarea{padding:8px 10px;border:1px solid #c7d4d8;background:white;border-radius:6px;width:100%;font-weight:400;font-size:14px;line-height:1.65;color:var(--ink);min-width:0}\ntextarea{display:block;resize:vertical}\nlabel:has(small)\u003etextarea{margin-top:5px}\n.fields input:read-only,.fields textarea:read-only{background:#f0f4f5}\n.ids{display:grid;grid-template-columns:1fr 2.45fr 80px;align-items:end}\n.timeline{font-variant-numeric:tabular-nums}\nfieldset{padding:12px 14px 15px;border:1px solid var(--line);background:white;border-radius:7px;margin:16px 0 24px;min-width:0}\nfieldset label{cursor:pointer;display:flex;align-items:center;gap:9px;margin:6px 0;font-size:13px}\nfieldset button{margin-top:9px}\ninput[type=checkbox]{width:17px;height:17px;accent-color:#12786a;flex-shrink:0}\nlegend{font-size:12px;color:#435962;font-weight:600}\n.tabs{gap:3px;background:#e4ebee;padding:3px;border-radius:6px}\n.tabs button{border:0;background:none;flex:1;min-height:33px;font-size:13px;padding:4px 0}\n.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #1e415221;color:var(--green)}\n#result{margin:12px 0 10px;font-size:13px;line-height:1.7;background:#fff}\n#help{min-height:2em}\np,footer{margin:6px 0 0;line-height:1.75}\nfooter{border-top:1px solid var(--line);margin-top:27px;padding-top:14px}\n@media(max-width:1080px){.shell{grid-template-columns:180px minmax(0,1fr)}.layout{gap:18px}.ids{grid-template-columns:1fr 1.8fr 70px}main{padding:19px}aside{padding:20px 12px}}\n@media(max-width:930px){.shell{display:block}aside{display:grid;grid-template-columns:auto auto 1fr;gap:11px;padding:13px 18px;align-items:center}.rail-title,#search,nav,.side-bottom{margin:0}nav,.side-bottom{grid-column:1/-1;display:flex;overflow:auto;max-height:170px}.side-bottom{padding-top:10px;flex-wrap:wrap}.side-bottom .wide{width:auto;min-height:32px;font-size:12px}nav button{min-width:138px;width:160px}.side-bottom p{flex-basis:100%;margin:0}.layout{grid-template-columns:minmax(0,1.25fr) minmax(255px,1fr)}}\n@media(max-width:720px){header{padding:12px;gap:6px}.brand{font-size:17px;gap:6px}.brand svg{width:21px}.local{display:none}.layout{display:block}.side-bottom .wide,.button,button{font-size:12px;padding:6px 8px}.rail-title{display:none}aside{grid-template-columns:1fr 1fr;padding:12px}.frame{min-height:105px}.images{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.images .sheet{aspect-ratio:auto}main{padding:14px}#notice{margin-bottom:10px}h2{margin-top:18px}.ids{gap:6px}input:not(.upload,[type=checkbox]),textarea{font-size:16px}.stage{min-height:180px}}\n@media(max-width:400px){.brand svg{display:none}.brand{font-size:16px}.ids{grid-template-columns:1fr 1.5fr 70px}.fields input{padding:6px}.side-bottom .wide{flex-grow:1}}\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cheader\u003e\n  \u003cdiv class=\"brand\"\u003e\u003csvg width=\"26\" height=\"26\" viewBox=\"0 0 26 26\" aria-hidden=\"true\"\u003e\u003crect x=\"1\" y=\"1\" width=\"24\" height=\"24\" rx=\"6\" fill=\"#70dac9\"/\u003e\u003cpath d=\"M6 8h14M6 13h9M6 18h4\" stroke=\"#122432\" stroke-width=\"2.25\" stroke-linecap=\"round\"/\u003e\u003c/svg\u003eShotdesk\u003c/div\u003e\n  \u003cspan class=\"local\"\u003eローカル編集\u003c/span\u003e\u003cdiv class=\"grow\"\u003e\u003c/div\u003e\n  \u003cbutton id=\"clear\" class=\"ghost\"\u003e新規\u003c/button\u003e\n  \u003clabel class=\"button ghost\"\u003e開く\u003cinput id=\"loadProject\" class=\"upload\" type=\"file\" accept=\".json,application/json\"\u003e\u003c/label\u003e\n  \u003cbutton id=\"saveProject\" class=\"accent\"\u003e作業を保存\u003c/button\u003e\n\u003c/header\u003e\n\u003cdiv class=\"shell\"\u003e\n\u003caside\u003e\n  \u003cdiv class=\"rail-title\"\u003e\u003csmall\u003eカット一覧\u003c/small\u003e\u003cspan id=\"count\"\u003e\u003c/span\u003e\u003c/div\u003e\n  \u003cdiv class=\"row\"\u003e\u003cbutton id=\"copyCut\" class=\"wide\"\u003e＋ 複製して作成\u003c/button\u003e\u003c/div\u003e\n  \u003cinput type=\"search\" id=\"search\" placeholder=\"番号か題名で検索\" aria-label=\"カットを検索\"\u003e\n  \u003cnav id=\"list\" aria-label=\"カット一覧\"\u003e\u003c/nav\u003e\n  \u003cdiv class=\"pages\" id=\"pages\" hidden\u003e\u003cbutton id=\"prevPage\"\u003e前\u003c/button\u003e\u003csmall id=\"pageNum\"\u003e\u003c/small\u003e\u003cbutton id=\"nextPage\"\u003e次\u003c/button\u003e\u003c/div\u003e\n  \u003cdiv class=\"side-bottom\"\u003e\n    \u003cbutton class=\"solid wide\" id=\"transfer\" disabled\u003e元絵入りHTMLを保存\u003c/button\u003e\n    \u003cbutton id=\"example\" class=\"wide\"\u003e入力ひな形を保存\u003c/button\u003e\n    \u003clabel class=\"button wide\"\u003e表から一括追加\u003cinput class=\"upload\" type=\"file\" id=\"tableFile\" accept=\".tsv,text/tab-separated-values\"\u003e\u003c/label\u003e\n    \u003cbutton id=\"exportAll\" class=\"wide\"\u003e全件を文書に保存\u003c/button\u003e\n    \u003cbutton id=\"snapshot\" class=\"wide\"\u003e比較用の一覧を保存\u003c/button\u003e\n    \u003clabel class=\"button wide\"\u003e前の一覧と比較\u003cinput class=\"upload\" type=\"file\" id=\"compare\" accept=\".json,application/json\"\u003e\u003c/label\u003e\n    \u003cp id=\"diffNote\"\u003e比較すると、変更したカットだけをまとめて書き出せます。\u003c/p\u003e\n  \u003c/div\u003e\n\u003c/aside\u003e\n\u003cmain\u003e\n  \u003cdiv id=\"notice\" role=\"status\" aria-live=\"polite\"\u003e元絵はこの端末で照合します。通信、投稿、画像や動画の生成は行いません。\u003c/div\u003e\n  \u003cdiv class=\"heading\"\u003e\u003cdiv\u003e\u003cdiv class=\"kicker\" id=\"work\"\u003e\u003c/div\u003e\u003ch1 id=\"heading\"\u003e新しいカット\u003c/h1\u003e\u003c/div\u003e\u003cspan id=\"badge\"\u003e\u003c/span\u003e\u003c/div\u003e\n  \u003cdiv class=\"layout\"\u003e\n  \u003csection\u003e\n    \u003cdiv class=\"sectionTitle\"\u003e\u003ch2\u003e\u003cspan\u003e01\u003c/span\u003e 人物を合わせる\u003c/h2\u003e\u003cbutton id=\"pin\" class=\"mini\" disabled\u003eこの2枚を登録\u003c/button\u003e\u003c/div\u003e\n    \u003cdiv class=\"images\"\u003e\n      \u003clabel class=\"frame front\"\u003e\u003cspan class=\"fallback\"\u003e正面を選ぶ\u003c/span\u003e\u003cimg id=\"front\" hidden alt=\"正面の元絵\"\u003e\u003cinput class=\"upload\" id=\"frontFile\" type=\"file\" accept=\"image/png,image/jpeg\"\u003e\u003c/label\u003e\n      \u003clabel class=\"frame sheet\"\u003e\u003cspan class=\"fallback\"\u003e角度資料を選ぶ\u003c/span\u003e\u003cimg id=\"sheet\" hidden alt=\"横顔と背面の元絵\"\u003e\u003cinput class=\"upload\" id=\"sheetFile\" type=\"file\" accept=\"image/png,image/jpeg\"\u003e\u003c/label\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"refs\" id=\"refText\"\u003e\u003c/div\u003e\n    \u003cdiv class=\"refs\" id=\"handoff\" hidden\u003e\u003c/div\u003e\n    \u003cbutton class=\"mini\" id=\"restore\" hidden\u003e内蔵の元絵に戻す\u003c/button\u003e\n    \u003cdetails id=\"common\"\u003e\n      \u003csummary\u003e作品と人物の共通設定\u003c/summary\u003e\n      \u003cdiv class=\"fields\"\u003e\n      \u003clabel\u003e作品名\u003cinput id=\"title\" maxlength=\"90\" placeholder=\"短い作品名\"\u003e\u003c/label\u003e\n      \u003clabel\u003e姿と衣装\u003ctextarea id=\"identity\" rows=\"3\" maxlength=\"1000\" placeholder=\"同じ人物と分かる顔、髪、衣装の特徴\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e画角と舞台\u003ctextarea id=\"camera\" rows=\"2\" maxlength=\"500\" placeholder=\"画角・カメラの距離・時刻\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e共通の注意点\u003ctextarea id=\"rules\" rows=\"2\" maxlength=\"600\" placeholder=\"変えないもの、避けたい表現\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003c/div\u003e\n    \u003c/details\u003e\n    \u003cdiv class=\"sectionTitle\"\u003e\u003ch2\u003e\u003cspan\u003e02\u003c/span\u003e 一つの場面を決める\u003c/h2\u003e\u003cbutton class=\"mini\" id=\"removeCut\" disabled\u003e削除\u003c/button\u003e\u003c/div\u003e\n    \u003cdiv class=\"fields\"\u003e\n      \u003cdiv class=\"row ids\"\u003e\n        \u003clabel\u003eカットID\u003cinput id=\"id\" maxlength=\"40\" spellcheck=\"false\"\u003e\u003c/label\u003e\n        \u003clabel\u003e題名\u003cinput id=\"name\" maxlength=\"80\" placeholder=\"このカットの見せ場\"\u003e\u003c/label\u003e\n        \u003clabel\u003e秒数\u003cinput id=\"seconds\" type=\"number\" min=\"0.001\" max=\"30\" step=\"0.001\"\u003e\u003c/label\u003e\n      \u003c/div\u003e\n      \u003clabel\u003eこのカットの画角と舞台 \u003csmall\u003e空欄なら共通設定を使用\u003c/small\u003e\u003ctextarea id=\"shotCamera\" rows=\"2\" maxlength=\"500\" placeholder=\"共通の画角と舞台を使用\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e0.00秒の開始画\u003ctextarea id=\"first\" rows=\"2\" maxlength=\"900\" placeholder=\"動き出す前の構図、人物の向き、画面の状態\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e元絵と見比べるところ\u003ctextarea id=\"look\" rows=\"2\" maxlength=\"400\" placeholder=\"顔や衣装の形、左右が分かる目印\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e秒表 \u003csmall\u003e秒数と動きを1行ずつ\u003c/small\u003e\u003ctextarea class=\"timeline\" id=\"beats\" rows=\"6\" maxlength=\"6000\" placeholder=\"0.40 右足で踏み込む\u0026#10;1.10 左へ振り向く\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n      \u003clabel\u003e途中の目標画 \u003csmall\u003e比較専用\u003c/small\u003e\u003ctextarea id=\"target\" rows=\"2\" maxlength=\"600\" placeholder=\"最も見せたい瞬間。空欄でも構いません\"\u003e\u003c/textarea\u003e\u003c/label\u003e\n    \u003c/div\u003e\n  \u003c/section\u003e\n  \u003csection class=\"inspection\"\u003e\n    \u003ch2\u003e\u003cspan\u003e03\u003c/span\u003e 開始画を確かめる\u003c/h2\u003e\n    \u003clabel class=\"frame stage\"\u003e\n      \u003cspan class=\"fallback\"\u003e\u003cb\u003e0.00 s\u003c/b\u003e開始画を1枚選ぶ\u003csmall\u003eJPEG / PNG　12 MiB まで\u003c/small\u003e\u003c/span\u003e\n      \u003cimg id=\"frame\" hidden alt=\"動画用の開始画\"\u003e\n      \u003cinput class=\"upload\" id=\"frameFile\" type=\"file\" accept=\"image/png,image/jpeg\"\u003e\n    \u003c/label\u003e\n    \u003cdiv class=\"refs\" id=\"frameNote\"\u003e\u003c/div\u003e\n    \u003cfieldset id=\"gates\" disabled\u003e\n      \u003clegend\u003e保存前の確認\u003c/legend\u003e\n      \u003clabel\u003e\u003cinput type=\"checkbox\" id=\"looksOk\"\u003e元絵と同じ人物・衣装に見える\u003c/label\u003e\n      \u003clabel\u003e\u003cinput type=\"checkbox\" id=\"startOk\"\u003e開始時の向きと構図が合っている\u003c/label\u003e\n      \u003clabel\u003e\u003cinput type=\"checkbox\" id=\"roleOk\"\u003e途中の目標画と取り違えていない\u003c/label\u003e\n      \u003cbutton id=\"approve\" disabled class=\"solid wide\"\u003eこの開始画を承認\u003c/button\u003e\n    \u003c/fieldset\u003e\n    \u003ch2\u003e\u003cspan\u003e04\u003c/span\u003e 文面を取り出す\u003c/h2\u003e\n    \u003cdiv class=\"tabs\"\u003e\n      \u003cbutton id=\"still\" aria-pressed=\"true\"\u003e開始画\u003c/button\u003e\n      \u003cbutton id=\"video\" aria-pressed=\"false\"\u003e動画\u003c/button\u003e\n      \u003cbutton id=\"record\" aria-pressed=\"false\"\u003e検品票\u003c/button\u003e\n    \u003c/div\u003e\n    \u003ctextarea id=\"result\" rows=\"10\" aria-label=\"取り出す文章\" readonly\u003e\u003c/textarea\u003e\n    \u003cdiv class=\"row\"\u003e\u003cbutton class=\"solid\" id=\"copyText\"\u003eコピー\u003c/button\u003e\u003cbutton id=\"saveCut\" class=\"grow\"\u003e検品票を保存\u003c/button\u003e\u003c/div\u003e\n    \u003cp id=\"help\"\u003e\u003c/p\u003e\n  \u003c/section\u003e\n  \u003c/div\u003e\n  \u003cfooter\u003eJSONは設定と承認記録だけを保存します。元絵入りHTMLは本人用です。開始画は別に保管し、端末を替えたら選び直してください。\u003c/footer\u003e\n\u003c/main\u003e\n\u003c/div\u003e\n\u003cnoscript\u003eJavaScriptを使用できるブラウザで開いてください。\u003c/noscript\u003e\n\u003cscript id=\"seed\" type=\"application/json\"\u003e\u003c!--SEED--\u003e\u003c/script\u003e\n\u003cscript\u003e/* Shotdesk — shared by the offline editor and the batch command. No I/O. */\n'use strict';\nconst Shotdesk = (() =\u003e {\n  const format = 'shotdesk/1', maxBytes = 12 * 1024 * 1024, maxCuts = 2500;\n  const utf8 = new TextEncoder();\n  const promptVersion=1;\n  // Embed only user data and the immutable source template. Never serialize a live DOM.\n  function portable(shell,project,pictures) {\n    const slot='\u003c!--'+'SEED--\u003e';\n    check(typeof shell==='string' \u0026\u0026 shell.split(slot).length===2,'配布用HTMLを作り直してください。');\n    const seed=JSON.stringify({shell,project,pictures})\n      .replaceAll('\u003c','\\\\u003c').replaceAll('\u003e','\\\\u003e').replaceAll('\u0026','\\\\u0026');\n    return shell.replace(slot,()=\u003eseed)+'\\n';\n  }\n  const hash = async payload =\u003e {\n    if (!globalThis.crypto?.subtle) throw new Error('この環境では画像を照合できません。Web Crypto 対応の環境を使用してください。');\n    const data = typeof payload === 'string' ? utf8.encode(payload) : payload;\n    const digest = await globalThis.crypto.subtle.digest('SHA-256', data);\n    return Array.from(new Uint8Array(digest), x =\u003e x.toString(16).padStart(2,'0')).join('');\n  };\n  function check(ok, msg) { if (!ok) throw new Error(msg); }\n  function line(s, label, max = 220) {\n    check(typeof s === 'string' \u0026\u0026 s.trim() \u0026\u0026 s.length \u003c= max \u0026\u0026\n      !/[\\x00-\\x1f\\x7f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]/.test(s), label + ' を1行で入力してください（最大' + max + '字）');\n    return s.trim();\n  }\n  function id(s) {\n    check(typeof s === 'string' \u0026\u0026 /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(s) \u0026\u0026\n      !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s), 'カットIDには半角英数と - _ を使用してください。予約名は使えません。');\n    return s;\n  }\n  function filename(s) {\n    check(typeof s === 'string' \u0026\u0026 s === s.trim() \u0026\u0026 s.length \u003c= 140 \u0026\u0026\n      /^[^ .][^\u003c\u003e:\"/\\\\|?*\\x00-\\x1f\\x7f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069]*\\.(jpe?g|png)$/i.test(s) \u0026\u0026\n      !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])\\./i.test(s), '画像はパスを含まない JPEG・PNG のファイル名で指定してください。');\n    return s.normalize('NFC');\n  }\n  function dimensions(bytes) {\n    const u = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), n = bytes.length;\n    if (n \u003e= 33 \u0026\u0026 u.getUint32(0) === 0x89504e47 \u0026\u0026 u.getUint32(4) === 0x0d0a1a0a \u0026\u0026\n        u.getUint32(8) === 13 \u0026\u0026 u.getUint32(12) === 0x49484452 \u0026\u0026\n        u.getUint32(n-8) === 0x49454e44) {\n      return [u.getUint32(16),u.getUint32(20),'image/png'];\n    }\n    if (n \u003e= 4 \u0026\u0026 u.getUint16(0) === 0xffd8 \u0026\u0026 u.getUint16(n-2) === 0xffd9) {\n      let i = 2;\n      while (i + 4 \u003c= n \u0026\u0026 bytes[i] === 255) {\n        while (i \u003c n \u0026\u0026 bytes[i] === 255) i++;\n        if (i + 3 \u003e n) break;\n        const marker = bytes[i++], len = u.getUint16(i);\n        if (len \u003c 2 || i + len \u003e n || marker === 218) break;\n        if ([192,193,194].includes(marker) \u0026\u0026 len \u003e= 8) return [u.getUint16(i+5),u.getUint16(i+3),'image/jpeg'];\n        i += len;\n      }\n    }\n    throw new Error('JPEG・PNGの寸法を読めません。元の画像を確認してください。');\n  }\n  function bounds(w,h) {\n    check([w,h].every(x =\u003e Number.isInteger(x) \u0026\u0026 x \u003e= 1 \u0026\u0026 x \u003c= 12000) \u0026\u0026\n      w*h \u003c= 24000000, '画像は長辺12,000px、2,400万画素までです。');\n  }\n  async function image(file,bytes) {\n    file=filename(file);\n    check(bytes instanceof Uint8Array \u0026\u0026 bytes.length \u003c= maxBytes, '画像は1枚12 MiBまでです。');\n    const [w,h,mime] = dimensions(bytes);\n    bounds(w,h);\n    check((mime === 'image/png') === /\\.png$/i.test(file), '画像の種類と拡張子が異なります。');\n    return {file, w, h, sha:await hash(bytes)};\n  }\n  const isSha = x =\u003e typeof x === 'string' \u0026\u0026 /^[0-9a-f]{64}$/.test(x);\n  function photo(f) {\n    check(f \u0026\u0026 isSha(f.sha), '元絵と開始画には照合用のSHA-256が必要です。');\n    bounds(f.w,f.h);\n    return {file:filename(f.file), w:f.w, h:f.h, sha:f.sha};\n  }\n  const match = (x,y) =\u003e Boolean(x \u0026\u0026 y \u0026\u0026 x.file===y.file \u0026\u0026 x.w===y.w \u0026\u0026 x.h===y.h \u0026\u0026 x.sha===y.sha);\n  function refs(list) {\n    check(Array.isArray(list) \u0026\u0026 list.length === 2, '正面と角度資料の2枚が必要です。');\n    const r=list.map(photo);\n    check(r[0].file.normalize().toLowerCase() !== r[1].file.normalize().toLowerCase() \u0026\u0026\n      r[0].sha !== r[1].sha, '正面と角度資料に異なる2枚を指定してください。');\n    return r;\n  }\n  function cut(raw) {\n    check(raw \u0026\u0026 typeof raw==='object','カットの内容を確認してください。');\n    const key=id(raw.id), name=line(raw.name, key+' の題名',80), seconds=raw.seconds;\n    check(Number.isFinite(seconds) \u0026\u0026 seconds \u003e 0 \u0026\u0026 seconds \u003c= 30, key+' は0秒超、30秒以内で指定してください。');\n    const shotCamera=raw.shotCamera==null||raw.shotCamera===''?'':line(raw.shotCamera,key+' の画角',500);\n    const first=line(raw.first,key+' の開始画',900);\n    const look=line(raw.look,key+' の照合箇所',400);\n    const target=raw.target==null||raw.target===''?'':line(raw.target,key+' の比較箇所',600);\n    check(typeof raw.beats === 'string' \u0026\u0026 raw.beats.length \u003c= 6000, key+' の秒表は6,000字までです。');\n    let last=0;\n    const beats=raw.beats.trim().split(/\\r?\\n/).map(row=\u003e{\n      const m=line(row,key+' の秒表',650).match(/^(\\d{1,2}(?:\\.\\d{1,3})?)\\s+(.+)$/);\n      check(m \u0026\u0026 +m[1]\u003elast \u0026\u0026 +m[1]\u003c=seconds, key+' の秒表は開始後から尺内までの昇順で「0.40 動き」の形式にします。');\n      last=+m[1];\n      return m[1]+' '+m[2].trim();\n    }).join('\\n');\n    check(typeof raw.archived==='boolean',key+' の記録状態が不明です。');\n    return {id:key,name,seconds,first,look,target,beats,...(shotCamera?{shotCamera}:{}),archived:raw.archived};\n  }\n  function profile(p) {\n    check(p \u0026\u0026 p.format===format,'Shotdesk 1 のプロジェクトを選んでください。');\n    let handoff;\n    if(p.handoff!=null) {\n      const {keeper,tags}=p.handoff;\n      check(Array.isArray(tags)\u0026\u0026tags.length===2\u0026\u0026tags.every(v=\u003etypeof v==='string'\u0026\u0026/^[0-9a-f]{12}$/.test(v))\u0026\u0026\n        tags[0]!==tags[1],'渡し先の元絵2枚について、版を12桁ずつ指定してください。');\n      handoff={keeper:line(keeper,'保管先',32),tags:tags.slice()};\n    }\n    return {format,...(handoff?{handoff}:{}), title:line(p.title,'作品名',90), identity:line(p.identity,'姿と衣装',1000),\n      camera:line(p.camera,'画角',500), rules:line(p.rules,'共通の注意点',600),refs:refs(p.refs)};\n  }\n  function project(p) {\n    const base=profile(p), keys=new Set();\n    check(Array.isArray(p.cuts) \u0026\u0026 p.cuts.length\u003e0 \u0026\u0026 p.cuts.length\u003c=maxCuts,'1〜2,500カットを指定してください。');\n    const cuts=p.cuts.map(c=\u003e{\n      const item=cut(c), k=item.id.toLowerCase();\n      check(!keys.has(k), 'カットIDが重複しています。'+item.id); keys.add(k);\n      if(c.approval) {\n        check(!item.archived \u0026\u0026 isSha(c.approval.forShot),item.id+' の承認記録が不正です。');\n        item.approval={file:photo(c.approval.file),forShot:c.approval.forShot};\n      }\n      return item;\n    });\n    return {...base,cuts};\n  }\n  async function signature(p,c,frame) {\n    return hash(JSON.stringify([promptVersion,profile(p),cut(c),photo(frame)]));\n  }\n  async function approve(p,c,frame) {\n    check(!c.archived,'記録済みのカットは再発注できません。');\n    check(p.refs.every(r=\u003er.sha!==frame.sha),'原画と開始画を分けてください。');\n    return {file:photo(frame),forShot:await signature(p,c,frame)};\n  }\n  const tag = r =\u003e r.file+' ['+r.sha.slice(0,12)+']';\n  function brief(p,c) {\n    const h=p.handoff;\n    const label=i=\u003eh?p.refs[i].file+' ['+h.tags[i]+']':tag(p.refs[i]);\n    return [p.title+' ／ '+c.id+'　'+c.name+'　'+c.seconds+'秒',\n      ...(h?['元絵は'+h.keeper+'の保管版。2枚の版が違う場合は作業を止めて記録。']:[]),\n      '正面原画　'+label(0),'角度資料　'+label(1),\n      '同一人物　'+p.identity,'照合箇所　'+c.look,'カメラ　'+(c.shotCamera||p.camera),\n      '0.00秒　'+c.first,'共通指定　'+p.rules].join('\\n');\n  }\n  function still(p,c) {\n    return [brief(p,c),'','上記2枚を参照し、0.00秒の開始画を1枚。角度資料は同じ人物の別方向。画面には一人だけ描き、参照図や説明を並べない。'].join('\\n');\n  }\n  function motion(p,c,frame) {\n    return [brief(p,c),'','動画の開始フレームに使う画像は '+tag(frame)+' 1枚。原画2枚は静止画の参照と検品に使う。','人物と衣装を終わりまで維持し、同じカメラで一続きに動かす。',c.beats].join('\\n');\n  }\n  function statusLabel(status) {\n    return ({archive:'記録のみ',missing:'元絵を確認',draft:'開始画待ち',review:'検品待ち',stale:'再照合',ready:'文面作成可'})[status];\n  }\n  // An approval follows the exact cut, reference metadata and first frame together.\n  async function evaluate(p,c,actualRefs,frame=null) {\n    const verified=p.refs.every((r,i)=\u003ematch(r,actualRefs?.[i]));\n    const a=c.approval;\n    let status=c.archived?'archive':!verified?'missing':!frame?(a?'stale':'draft'):'review';\n    if (!c.archived \u0026\u0026 verified \u0026\u0026 a \u0026\u0026 frame) {\n      status=match(a.file,frame) \u0026\u0026 !p.refs.some(r=\u003er.sha===frame.sha) \u0026\u0026\n        a.forShot===await signature(p,c,frame)?'ready':'stale';\n    }\n    const key=await hash(JSON.stringify([promptVersion,profile(p),cut(c),status,frame?photo(frame):null]));\n    return {id:c.id,key,status,frame,still:verified\u0026\u0026!c.archived?still(p,c):'',\n      video:status==='ready'?motion(p,c,frame):''};\n  }\n  function block(text) {\n    const width=Math.max(3,...Array.from(text.matchAll(/~+/g),m=\u003em[0].length+1));\n    const fence='~'.repeat(width);\n    return fence+'text\\n'+text+'\\n'+fence;\n  }\n  function report(p,c,state) {\n    const out=['# '+c.id+'　'+statusLabel(state.status),'ローカル下書き。送信・生成なし。'];\n    if (p.handoff) out.push('## 端末側の照合記録',block(p.refs.map(tag).join('\\n')),\n      '文面には渡し先の保管版を指定。渡し先のファイルの同一性はこの端末では確認できません。');\n    if (state.still) out.push('## 開始画用',block(state.still));\n    else out.push('## 照合用の記録',block(brief(p,c)));\n    if (state.video) out.push('## 動画用',block(state.video));\n    else out.push('## 動きのメモ',block(c.beats),'動画依頼文は出力していません。');\n    if (c.target) out.push('## 比較専用の見せ場',block(c.target),'この絵を開始フレームに使わない。');\n    out.push('## 検品','- [ ] 正面と角度資料の版、向き、衣装\\n- [ ] 0.00秒の初期状態と画角\\n- [ ] 冒頭・向きが変わる瞬間・末尾で同じ人物\\n- [ ] 動きの順序。最初にずれた秒と判定外の箇所を記録');\n    return out.join('\\n\\n')+'\\n';\n  }\n  const columns='カットID\\t題名\\t秒数\\t開始画\\t照合箇所\\t秒表\\t比較専用';\n  const sample = '\\uFEFF'+columns+'\\t個別画角\\r\\nC010\\t振り向き\\t3\\t左を見て立つ\\t目と髪の輪郭\\t0.60 一歩踏み出す|1.20 ゆっくり振り向く|3.00 静止\\t1.20 横顔\\t全身が入る斜め前、固定\\r\\n';\n  function appendTSV(p,raw) {\n    const rows=raw.replace(/^\\uFEFF/,'').replace(/\\r\\n?/g,'\\n').split('\\n');\n    const header=rows.shift(),withCamera=header===columns+'\\t個別画角';\n    check(withCamera||header===columns, 'ひな形と同じ見出しのUTF-8のTSVを指定してください。');\n    const cuts=p.cuts.slice();\n    for(let i=0;i\u003crows.length;i++){\n      if(!rows[i].trim())continue;\n      const cells=rows[i].split('\\t');\n      check(cells.length\u003e=6\u0026\u0026cells.length\u003c=(withCamera?8:7), 'TSVの'+(i+2)+'行目の列数を確認してください。');\n      const [id,name,sec,first,look,beats,target='',shotCamera='']=cells;\n      check(/^\\d{1,2}(?:\\.\\d{1,3})?$/.test(sec), 'TSVの'+(i+2)+'行目の秒数を確認してください。');\n      cuts.push({id,name,seconds:Number(sec),first,look,beats:beats.split('|').join('\\n'),target,shotCamera,archived:false});\n      check(cuts.length\u003c=maxCuts, '2,500件までに分けてください。');\n    }\n    check(cuts.length\u003ep.cuts.length,'TSVに新しいカットがありません。');\n    const updated=project({...p,cuts});\n    check(utf8.encode(JSON.stringify(updated,null,2)+'\\n').length\u003c=8*1024*1024,'合計8 MiBまでに分けてください。');\n    return updated;\n  }\n  function delta(states,previous={format,rows:[]}) {\n    check(previous?.format===format\u0026\u0026Array.isArray(previous.rows)\u0026\u0026previous.rows.length\u003c=maxCuts,'比較用の一覧を確認してください。');\n    const prev=new Map();\n    for(const r of previous.rows) {\n      check(r \u0026\u0026 isSha(r.key) \u0026\u0026 !prev.has(id(r.id)),'比較用の一覧に不正な行があります。');\n      prev.set(id(r.id),r.key);\n    }\n    const rows=[],changed=[],counts={};\n    for(const s of states){\n      if(prev.get(s.id)!==s.key) changed.push(s.id);\n      prev.delete(s.id);\n      rows.push({id:s.id,key:s.key,status:s.status});\n      counts[s.status]=(counts[s.status]||0)+1;\n    }\n    return {snapshot:{format,rows},changed,removed:[...prev.keys()],counts};\n  }\n  return {format,maxBytes,maxCuts,portable,check,hash,id,filename,image,match,profile,cut,project,approve,\n    evaluate,statusLabel,report,delta,tag,appendTSV,sample,refs};\n})();\nif (typeof module==='object' \u0026\u0026 module.exports) module.exports=Shotdesk;\u003c/script\u003e\n\u003cscript\u003e'use strict';\n(() =\u003e {\n  const K=Shotdesk, $=id=\u003edocument.getElementById(id);\n  const fields=['title','identity','camera','rules'], perCut=['id','name','seconds','shotCamera','first','look','target','beats'];\n  const marks=['looksOk','startOk','roleOk'], tabs=['still','video','record'];\n  const opening=JSON.parse($('seed').textContent);\n  $('seed').remove();\n  const defaults=()=\u003e({format:K.format,title:'',identity:'',camera:'',rules:'',refs:[],\n    cuts:[{id:'C001',name:'',seconds:5,first:'',look:'',target:'',beats:'',archived:false}]});\n  let model=defaults(),active=0,mode='still',current=null,rev=0,dirty=false;\n  const originals=[null,null], loaded=[null,null], urls=[null,null,null];\n  const slotNames=['front','sheet','frame'], ticket=[0,0,0];\n  let frame=null;\n  // Keep only digests for offscreen starts. A newly opened project must verify files again.\n  const checked=new Map();\n  const shot=()=\u003emodel.cuts[active];\n  const seen=c=\u003ec.approval\u0026\u0026checked.get(c.approval.forShot)||null;\n  const localCopy=()=\u003eK.project(model);\n  function note(message,problem=false) {\n    $('notice').textContent=message;\n    $('notice').classList.toggle('problem',problem);\n  }\n  function error(e) { note(e.message||'操作を確認してください。',true); }\n  function safely(fn) {return async event=\u003e{try {await fn(event);} catch(e){error(e);}};}\n  function download(name,data,type) {\n    const url=URL.createObjectURL(new Blob([data],{type}));\n    const a=document.createElement('a');a.href=url;a.download=name;\n    document.body.append(a);a.click();a.remove();\n    setTimeout(()=\u003eURL.revokeObjectURL(url),60000);\n  }\n  const save=(name,value)=\u003edownload(name,JSON.stringify(value,null,2)+'\\n','application/json');\n  const md=(name,text)=\u003edownload(name,text,'text/markdown;charset=utf-8');\n  function validRefs(){return model.refs.length===2 \u0026\u0026 model.refs.every((r,i)=\u003eK.match(r,loaded[i]));}\n  function showPhoto(i,item) {\n    if (urls[i]) URL.revokeObjectURL(urls[i]);\n    const img=$(slotNames[i]);\n    urls[i]=item?URL.createObjectURL(item):null;\n    img.hidden=!item;\n    if (item) img.src=urls[i]; else img.removeAttribute('src');\n  }\n  function describeRefs() {\n    $('refText').textContent=['正面','角度'].map((name,i)=\u003e{\n      const r=loaded[i], target=model.refs[i];\n      const seen=r?K.tag(r)+'  '+r.w+'×'+r.h:'未選択';\n      const need=target\u0026\u0026!K.match(target,r)?'　指定 '+K.tag(target):'';\n      return name+'　'+seen+need;\n    }).join('\\n');\n    const h=model.handoff;\n    $('handoff').hidden=!h;\n    $('handoff').textContent=h?'依頼文の元絵　'+h.keeper+'保管版　正面 '+h.tags[0]+' ／ 角度 '+h.tags[1]+'。先方で要照合。':'';\n    $('restore').hidden=validRefs()||!opening.project||!opening.project.refs.every((r,i)=\u003eK.match(r,model.refs[i]));\n    $('transfer').disabled=!validRefs();\n    $('pin').disabled=validRefs()||!loaded.every(Boolean)||model.cuts.some(c=\u003ec.archived);\n  }\n  function clearChecks() { for(const k of marks) $(k).checked=false; $('approve').disabled=true; }\n  function forgetFrame() {\n    ticket[2]++; frame=null; showPhoto(2,null); clearChecks();\n    $('frameFile').value='';\n  }\n  let page=0;\n  function rail(focus=true) {\n    $('count').textContent=model.cuts.length+' 件';\n    const term=$('search').value.toLowerCase().trim(), list=$('list');\n    list.replaceChildren();\n    const frag=document.createDocumentFragment();\n    const matches=[],size=50;\n    model.cuts.forEach((c,i)=\u003e{\n      if (!term||(c.id+' '+c.name).toLowerCase().includes(term))matches.push(i);\n    });\n    const last=Math.max(0,Math.ceil(matches.length/size)-1);\n    if(focus)page=Math.max(0,Math.floor(matches.indexOf(active)/size));\n    page=Math.max(0,Math.min(page,last));\n    $('pages').hidden=!last;\n    $('pageNum').textContent=(page+1)+' / '+(last+1);\n    $('prevPage').disabled=!page;$('nextPage').disabled=page===last;\n    if(!matches.length) {const n=document.createElement('small');n.textContent='該当なし';frag.append(n);}\n    for(const i of matches.slice(page*size,(page+1)*size)){\n      const c=model.cuts[i];\n      const b=document.createElement('button'),n=document.createElement('small'),t=document.createElement('strong');\n      n.textContent=c.id+(c.archived?'　記録':'');t.textContent=c.name||'新しいカット';\n      b.setAttribute('aria-current',String(i===active));\n      b.append(n,t);\n      b.onclick=()=\u003e{if(active!==i) select(i);};\n      frag.append(b);\n    }\n    list.append(frag);\n  }\n  function renderText() {\n    const status=current?.status, locked=status==='archive', ready=status==='ready';\n    $('badge').textContent=status?K.statusLabel(status):'下書き';\n    $('badge').dataset.state=status||'pending';\n    $('removeCut').disabled=shot().archived||model.cuts.length\u003c2;\n    $('frameFile').disabled=shot().archived;\n    $('gates').disabled=!frame||!['stale','review'].includes(status);\n    $('approve').disabled=$('gates').disabled||!marks.every(k=\u003e$(k).checked);\n    $('video').disabled=!ready;\n    $('still').disabled=!current?.still;\n    $('record').disabled=!current;\n    $('saveCut').disabled=!current;\n    if (mode==='video'\u0026\u0026!ready)mode='record';\n    if (mode==='still'\u0026\u0026current\u0026\u0026!current.still)mode='record';\n    for(const key of tabs)$(key).setAttribute('aria-pressed',String(key===mode));\n    $('result').value=current?(mode==='record'?K.report(model,shot(),current):current[mode]):'';\n    $('copyText').disabled=!$('result').value;\n    $('frameNote').textContent=frame?K.tag(frame):shot().archived?'完了した記録です。元のカットは保持します。':\n      ready?'照合済み　'+K.tag(seen(shot()))+'　再表示には同じ画像を選択。':\n      shot().approval?'再確認する開始画　'+K.tag(shot().approval.file):'検品済みの一枚だけを動画の先頭に使います。';\n    $('help').textContent=locked?'新しい案は「複製して作成」で別のカットにします。':\n      ready?'承認はこの原画、文面、開始画の組み合わせに限ります。送信は行いません。':\n      status==='stale'?'前の承認を使えません。開始画と指定を再照合してください。':\n      status==='missing'?'原画2枚を選び、版を照合してください。':\n      '元絵と秒表を確認してから、開始画を選んでください。';\n  }\n  async function refresh() {\n    const step=++rev;\n    $('heading').textContent=shot().name||'新しいカット';\n    $('work').textContent=(model.title||'作品名未設定')+'　/　'+shot().id+'　/　'+(shot().seconds||'–')+' s';\n    current=null;describeRefs();renderText();\n    try {\n      const profile=K.profile(model), c=K.cut(shot());\n      K.check(!model.cuts.some((v,i)=\u003ei!==active\u0026\u0026v.id.toLowerCase()===c.id.toLowerCase()),'カットIDが重複しています。選び直してください。');\n      if(shot().approval)c.approval=shot().approval;\n      const r=await K.evaluate(profile,c,loaded,frame||seen(c));\n      if (step!==rev) return;\n      if(r.status==='ready'\u0026\u0026frame)checked.set(c.approval.forShot,frame);\n      current=r;\n      if (!r.still)mode='record';\n      renderText();\n      if(dirty)note('編集中です。「作業を保存」でプロジェクトのJSONをダウンロードできます。');\n    } catch(e) {\n      if (step===rev) { $('badge').dataset.state='incomplete';$('help').textContent=e.message; }\n    }\n  }\n  function select(i) {\n    active=i;forgetFrame();\n    const fixed=model.cuts.some(c=\u003ec.archived);\n    for(const k of fields){$(k).value=model[k];$(k).readOnly=fixed;}\n    for(const k of perCut){$(k).value=String(shot()[k]??'');$(k).readOnly=shot().archived;}\n    mode=shot().archived?'record':'still';rail();refresh();\n  }\n  function setModel(p) {\n    ticket[0]++;ticket[1]++;\n    checked.clear();model=p;dirty=false;$('search').value='';\n    $('common').open=!p.title;\n    $('diffNote').textContent='比較すると、変更したカットだけをまとめて書き出せます。';\n    select(0);\n  }\n  function okToOpen(){return !dirty||confirm('未保存の変更があります。保存せずに開きますか？');}\n  function updateField(k,common){\n    if($(k).readOnly)return;\n    (common?model:shot())[k]=k==='seconds'?Number($(k).value):$(k).value;\n    dirty=true;clearChecks();\n    if (k==='id'||k==='name')rail();\n    refresh();\n  }\n  for(const k of fields)$(k).oninput=()=\u003eupdateField(k,true);\n  for(const k of perCut)$(k).oninput=()=\u003eupdateField(k,false);\n  for(const k of marks)$(k).onchange=renderText;\n  for(const k of tabs)$(k).onclick=()=\u003e{mode=k;renderText();};\n  $('search').oninput=()=\u003e{page=0;rail(false);};\n  $('prevPage').onclick=()=\u003e{page--;rail(false);};\n  $('nextPage').onclick=()=\u003e{page++;rail(false);};\n  $('copyCut').onclick=safely(()=\u003e{\n    K.check(model.cuts.length\u003cK.maxCuts,'別のプロジェクトに分けてください。');\n    const c=K.cut(shot());let i=model.cuts.length+1;\n    const ids=new Set(model.cuts.map(v=\u003ev.id.toLowerCase()));\n    do { c.id='C'+String(i++).padStart(3,'0'); } while(ids.has(c.id.toLowerCase()));\n    c.name=c.name.slice(0,74)+' 新案';c.archived=false;\n    model.cuts.push(c);dirty=true;$('search').value='';select(model.cuts.length-1);$('name').focus();\n  });\n  $('removeCut').onclick=()=\u003e{\n    if(shot().archived||model.cuts.length\u003c2||!confirm('選択したカットを作業中の一覧から削除しますか？'))return;\n    if(shot().approval)checked.delete(shot().approval.forShot);\n    model.cuts.splice(active,1);dirty=true;$('search').value='';select(Math.max(active-1,0));\n  };\n  $('clear').onclick=()=\u003e{\n    if(!okToOpen())return;\n    for(let i=0;i\u003c2;i++){originals[i]=null;loaded[i]=null;showPhoto(i,null);}\n    setModel(defaults());note('新しい作品です。正面と角度資料を選んで「この2枚を登録」を押してください。');\n  };\n  $('pin').onclick=safely(()=\u003e{\n    K.check(!model.cuts.some(c=\u003ec.archived),'記録を保持します。別の作品は「新規」を選んでください。');\n    const refs=K.refs(loaded);\n    if(model.refs.length\u0026\u0026!confirm('元絵の版を変更します。すべての開始画を再照合してください。'))return;\n    checked.clear();model.refs=refs;delete model.handoff;\n    for(const c of model.cuts)delete c.approval;\n    dirty=true;forgetFrame();mode='still';refresh();\n  });\n  async function installPhoto(i,file) {\n    const seq=++ticket[i];\n    K.check(file.size\u003c=K.maxBytes,'画像は1枚12 MiBまでです。');\n    const bytes=new Uint8Array(await file.arrayBuffer()), r=await K.image(file.name,bytes);\n    const url=URL.createObjectURL(file);\n    try{\n      const probe=new Image();probe.src=url;await probe.decode();\n      K.check(probe.naturalWidth===r.w\u0026\u0026probe.naturalHeight===r.h,'画像の向きと寸法を確認してください。');\n    } finally {URL.revokeObjectURL(url);}\n    if(seq!==ticket[i])return;\n    if(i\u003c2){originals[i]=file;loaded[i]=r;}else frame=r;\n    showPhoto(i,file);clearChecks();await refresh();\n    if(i\u003c2\u0026\u0026model.refs[i]\u0026\u0026!K.match(model.refs[i],r))note('指定版と異なります。原画は自動で差し替えません。',true);\n  }\n  slotNames.forEach((name,i)=\u003e{\n    $(name+'File').onchange=safely(async e=\u003e{\n      const file=e.target.files[0];e.target.value='';if(!file)return;\n      if(i===2){if(shot().approval)checked.delete(shot().approval.forShot);forgetFrame();}\n      else {originals[i]=null;loaded[i]=null;showPhoto(i,null);}\n      clearChecks();refresh();\n      await installPhoto(i,file);\n    });\n  });\n  $('approve').onclick=safely(async()=\u003e{\n    const step=rev;\n    K.check(marks.every(k=\u003e$(k).checked)\u0026\u0026validRefs()\u0026\u0026frame,'開始画を検品してください。');\n    const a=await K.approve(model,shot(),frame);\n    if(rev!==step||!marks.every(k=\u003e$(k).checked))return;\n    shot().approval=a; dirty=true; mode='video';await refresh();\n    note('開始画を承認しました。「作業を保存」で承認記録を残せます。自動送信はありません。');\n  });\n  $('example').onclick=()=\u003edownload('cuts.tsv',K.sample,'text/tab-separated-values;charset=utf-8');\n  $('tableFile').onchange=safely(async e=\u003e{\n    const f=e.target.files[0];e.target.value='';if(!f)return;\n    K.check(f.size\u003c=8*1024*1024,'表は8 MiB以内に分けてください。');\n    const text=await f.text(),replaceBlank=model.cuts.length===1\u0026\u0026!shot().name\u0026\u0026!shot().first\u0026\u0026!shot().shotCamera\u0026\u0026!shot().beats\u0026\u0026!shot().look\u0026\u0026!shot().target;\n    const p=replaceBlank?{...K.profile(model),cuts:[]}:localCopy(),start=p.cuts.length;\n    const updated=K.appendTSV(p,text);\n    model=updated;dirty=true;$('search').value='';select(start);\n    note((updated.cuts.length-start)+'件を追加しました。下書きは送信されません。');\n  });\n  async function readJson(e){\n    const f=e.target.files[0];e.target.value='';\n    if(!f)return null;\n    K.check(f.size\u003c=8*1024*1024,'JSONは8 MiBまでです。');\n    return JSON.parse((await f.text()).replace(/^\\uFEFF/,''));\n  }\n  $('loadProject').onchange=safely(async e=\u003e{\n    const raw=await readJson(e);if(!raw||!okToOpen())return;\n    const p=K.project(raw);setModel(p);\n    note(validRefs()?'プロジェクトを開きました。保存済みの承認は開始画を再選択すると照合できます。':'指定の原画2枚を選択してください。');\n  });\n  $('saveProject').onclick=safely(()=\u003e{\n    const p=localCopy();\n    const text=JSON.stringify(p,null,2)+'\\n';\n    K.check(new Blob([text]).size\u003c=8*1024*1024,'8 MiB以内になるように作品を分けてください。');\n    save('project.json',p);dirty=false;\n    note('JSONをダウンロードしました。画像は組み込まれません。開始画は first フォルダに保管してください。');\n  });\n  function base64(file) {\n    return new Promise((resolve,reject)=\u003e{\n      const r=new FileReader();\n      r.onload=()=\u003eresolve(r.result.slice(r.result.indexOf(',')+1));\n      r.onerror=()=\u003ereject(new Error('元絵を読み出せませんでした。'));\n      r.readAsDataURL(file);\n    });\n  }\n  $('transfer').onclick=safely(async()=\u003e{\n    const step=rev,p=localCopy(),pictures=[];\n    K.check(validRefs(),'指定の原画2枚を確認してください。');\n    K.check(new Blob([JSON.stringify(p,null,2)+'\\n']).size\u003c=8*1024*1024,'8 MiB以内になるように作品を分けてください。');\n    for(const f of originals)pictures.push(await base64(f));\n    K.check(step===rev,'編集中の変更を反映してやり直してください。');\n    download('Shotdesk-private.html',K.portable(opening.shell,p,pictures),'text/html;charset=utf-8');\n    dirty=false;\n    note('本人用HTMLを保存しました。画像が入っています。開始画だけは別に移し、選び直してください。');\n  });\n  $('copyText').onclick=safely(async()=\u003e{\n    const message=$('result').value;\n    try {await navigator.clipboard.writeText(message);note('文章をコピーしました。');}\n    catch { $('result').focus();$('result').select();note('文面を選択しました。キーボードのコピー操作を使ってください。'); }\n  });\n  $('saveCut').onclick=safely(()=\u003e{\n    if(!current)return;\n    const c=localCopy().cuts[active];md(c.id+'.md',K.report(model,c,current));\n  });\n  async function batch(which,previous) {\n    const step=rev,p=localCopy(),rows=[],body=[];\n    K.check(validRefs(),'元絵を照合してください。');\n    for(const c of p.cuts) {\n      rows.push(await K.evaluate(p,c,loaded,c.id===shot().id\u0026\u0026frame?frame:seen(c)));\n    }\n    if(step!==rev)throw new Error('編集中の変更を反映してやり直してください。');\n    const delta=K.delta(rows,previous);\n    if(which==='snapshot'){save('index.json',delta.snapshot);note('比較用の一覧を保存しました。');return;}\n    const ids=new Set(delta.changed);\n    for (let i=0;i\u003crows.length;i++) if(ids.has(rows[i].id))body.push(K.report(p,p.cuts[i],rows[i]));\n    $('diffNote').textContent='書き出し '+ids.size+'件 / 削除 '+delta.removed.length+'件。開始画を照合していないカットは検品用です。';\n    if(body.length||delta.removed.length)md(previous?'changes.md':'shots.md',\n      (delta.removed.length?'削除したカット　'+delta.removed.join('、')+'\\n\\n':'')+body.join('\\n---\\n\\n'));\n    else note('前回からの変更はありません。');\n  }\n  $('compare').onchange=safely(async e=\u003e{const prev=await readJson(e);if(prev)await batch('compare',prev);});\n  $('snapshot').onclick=safely(()=\u003ebatch('snapshot'));\n  $('exportAll').onclick=safely(()=\u003ebatch('all'));\n  window.addEventListener('beforeunload', e=\u003e{if(dirty){e.preventDefault();e.returnValue='';}});\n  async function restore() {\n    const p=model;\n    if(!opening.project||!opening.project.refs.every((r,i)=\u003eK.match(r,p.refs[i])))return;\n    for(let i=0;i\u003c2;i++){\n      if(p!==model)return;\n      const r=p.refs[i],raw=atob(opening.pictures[i]);\n      const data=new Uint8Array(raw.length);\n      for(let j=0;j\u003craw.length;j++)data[j]=raw.charCodeAt(j);\n      const file=new File([data],r.file,{type:/\\.png$/i.test(r.file)?'image/png':'image/jpeg'});\n      await installPhoto(i,file);\n    }\n    if(validRefs()) note('原画2枚を照合しました。画像入りのHTMLは本人用です。通信・投稿・自動生成はありません。');\n  }\n  $('restore').onclick=safely(restore);\n  async function open() {\n    setModel(opening.project?K.project(opening.project):defaults());\n    if(!opening.project) {note('正面と角度資料を選んで登録し、共通設定を記入してください。すべて端末内で処理します。');return;}\n    await restore();\n  }\n  return open().catch(error);\n})();\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e","project":null,"pictures":[]}</script>
+<script>/* Shotdesk — shared by the offline editor and the batch command. No I/O. */
+'use strict';
+const Shotdesk = (() => {
+  const format = 'shotdesk/1', maxBytes = 12 * 1024 * 1024, maxCuts = 2500;
+  const utf8 = new TextEncoder();
+  const promptVersion=1;
+  // Embed only user data and the immutable source template. Never serialize a live DOM.
+  function portable(shell,project,pictures) {
+    const slot='<!--'+'SEED-->';
+    check(typeof shell==='string' && shell.split(slot).length===2,'配布用HTMLを作り直してください。');
+    const seed=JSON.stringify({shell,project,pictures})
+      .replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+    return shell.replace(slot,()=>seed)+'\n';
+  }
+  const hash = async payload => {
+    if (!globalThis.crypto?.subtle) throw new Error('この環境では画像を照合できません。Web Crypto 対応の環境を使用してください。');
+    const data = typeof payload === 'string' ? utf8.encode(payload) : payload;
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2,'0')).join('');
+  };
+  function check(ok, msg) { if (!ok) throw new Error(msg); }
+  function line(s, label, max = 220) {
+    check(typeof s === 'string' && s.trim() && s.length <= max &&
+      !/[\x00-\x1f\x7f\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(s), label + ' を1行で入力してください（最大' + max + '字）');
+    return s.trim();
+  }
+  function id(s) {
+    check(typeof s === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(s) &&
+      !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s), 'カットIDには半角英数と - _ を使用してください。予約名は使えません。');
+    return s;
+  }
+  function filename(s) {
+    check(typeof s === 'string' && s === s.trim() && s.length <= 140 &&
+      /^[^ .][^<>:"/\\|?*\x00-\x1f\x7f\u2028\u2029\u202a-\u202e\u2066-\u2069]*\.(jpe?g|png)$/i.test(s) &&
+      !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])\./i.test(s), '画像はパスを含まない JPEG・PNG のファイル名で指定してください。');
+    return s.normalize('NFC');
+  }
+  function dimensions(bytes) {
+    const u = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), n = bytes.length;
+    if (n >= 33 && u.getUint32(0) === 0x89504e47 && u.getUint32(4) === 0x0d0a1a0a &&
+        u.getUint32(8) === 13 && u.getUint32(12) === 0x49484452 &&
+        u.getUint32(n-8) === 0x49454e44) {
+      return [u.getUint32(16),u.getUint32(20),'image/png'];
+    }
+    if (n >= 4 && u.getUint16(0) === 0xffd8 && u.getUint16(n-2) === 0xffd9) {
+      let i = 2;
+      while (i + 4 <= n && bytes[i] === 255) {
+        while (i < n && bytes[i] === 255) i++;
+        if (i + 3 > n) break;
+        const marker = bytes[i++], len = u.getUint16(i);
+        if (len < 2 || i + len > n || marker === 218) break;
+        if ([192,193,194].includes(marker) && len >= 8) return [u.getUint16(i+5),u.getUint16(i+3),'image/jpeg'];
+        i += len;
+      }
+    }
+    throw new Error('JPEG・PNGの寸法を読めません。元の画像を確認してください。');
+  }
+  function bounds(w,h) {
+    check([w,h].every(x => Number.isInteger(x) && x >= 1 && x <= 12000) &&
+      w*h <= 24000000, '画像は長辺12,000px、2,400万画素までです。');
+  }
+  async function image(file,bytes) {
+    file=filename(file);
+    check(bytes instanceof Uint8Array && bytes.length <= maxBytes, '画像は1枚12 MiBまでです。');
+    const [w,h,mime] = dimensions(bytes);
+    bounds(w,h);
+    check((mime === 'image/png') === /\.png$/i.test(file), '画像の種類と拡張子が異なります。');
+    return {file, w, h, sha:await hash(bytes)};
+  }
+  const isSha = x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x);
+  function photo(f) {
+    check(f && isSha(f.sha), '元絵と開始画には照合用のSHA-256が必要です。');
+    bounds(f.w,f.h);
+    return {file:filename(f.file), w:f.w, h:f.h, sha:f.sha};
+  }
+  const match = (x,y) => Boolean(x && y && x.file===y.file && x.w===y.w && x.h===y.h && x.sha===y.sha);
+  function refs(list) {
+    check(Array.isArray(list) && list.length === 2, '正面と角度資料の2枚が必要です。');
+    const r=list.map(photo);
+    check(r[0].file.normalize().toLowerCase() !== r[1].file.normalize().toLowerCase() &&
+      r[0].sha !== r[1].sha, '正面と角度資料に異なる2枚を指定してください。');
+    return r;
+  }
+  function cut(raw) {
+    check(raw && typeof raw==='object','カットの内容を確認してください。');
+    const key=id(raw.id), name=line(raw.name, key+' の題名',80), seconds=raw.seconds;
+    check(Number.isFinite(seconds) && seconds > 0 && seconds <= 30, key+' は0秒超、30秒以内で指定してください。');
+    const shotCamera=raw.shotCamera==null||raw.shotCamera===''?'':line(raw.shotCamera,key+' の画角',500);
+    const first=line(raw.first,key+' の開始画',900);
+    const look=line(raw.look,key+' の照合箇所',400);
+    const target=raw.target==null||raw.target===''?'':line(raw.target,key+' の比較箇所',600);
+    check(typeof raw.beats === 'string' && raw.beats.length <= 6000, key+' の秒表は6,000字までです。');
+    let last=0;
+    const beats=raw.beats.trim().split(/\r?\n/).map(row=>{
+      const m=line(row,key+' の秒表',650).match(/^(\d{1,2}(?:\.\d{1,3})?)\s+(.+)$/);
+      check(m && +m[1]>last && +m[1]<=seconds, key+' の秒表は開始後から尺内までの昇順で「0.40 動き」の形式にします。');
+      last=+m[1];
+      return m[1]+' '+m[2].trim();
+    }).join('\n');
+    check(typeof raw.archived==='boolean',key+' の記録状態が不明です。');
+    return {id:key,name,seconds,first,look,target,beats,...(shotCamera?{shotCamera}:{}),archived:raw.archived};
+  }
+  function profile(p) {
+    check(p && p.format===format,'Shotdesk 1 のプロジェクトを選んでください。');
+    let handoff;
+    if(p.handoff!=null) {
+      const {keeper,tags}=p.handoff;
+      check(Array.isArray(tags)&&tags.length===2&&tags.every(v=>typeof v==='string'&&/^[0-9a-f]{12}$/.test(v))&&
+        tags[0]!==tags[1],'渡し先の元絵2枚について、版を12桁ずつ指定してください。');
+      handoff={keeper:line(keeper,'保管先',32),tags:tags.slice()};
+    }
+    return {format,...(handoff?{handoff}:{}), title:line(p.title,'作品名',90), identity:line(p.identity,'姿と衣装',1000),
+      camera:line(p.camera,'画角',500), rules:line(p.rules,'共通の注意点',600),refs:refs(p.refs)};
+  }
+  function project(p) {
+    const base=profile(p), keys=new Set();
+    check(Array.isArray(p.cuts) && p.cuts.length>0 && p.cuts.length<=maxCuts,'1〜2,500カットを指定してください。');
+    const cuts=p.cuts.map(c=>{
+      const item=cut(c), k=item.id.toLowerCase();
+      check(!keys.has(k), 'カットIDが重複しています。'+item.id); keys.add(k);
+      if(c.approval) {
+        check(!item.archived && isSha(c.approval.forShot),item.id+' の承認記録が不正です。');
+        item.approval={file:photo(c.approval.file),forShot:c.approval.forShot};
+      }
+      return item;
+    });
+    return {...base,cuts};
+  }
+  async function signature(p,c,frame) {
+    return hash(JSON.stringify([promptVersion,profile(p),cut(c),photo(frame)]));
+  }
+  async function approve(p,c,frame) {
+    check(!c.archived,'記録済みのカットは再発注できません。');
+    check(p.refs.every(r=>r.sha!==frame.sha),'原画と開始画を分けてください。');
+    return {file:photo(frame),forShot:await signature(p,c,frame)};
+  }
+  const tag = r => r.file+' ['+r.sha.slice(0,12)+']';
+  function brief(p,c) {
+    const h=p.handoff;
+    const label=i=>h?p.refs[i].file+' ['+h.tags[i]+']':tag(p.refs[i]);
+    return [p.title+' ／ '+c.id+'　'+c.name+'　'+c.seconds+'秒',
+      ...(h?['元絵は'+h.keeper+'の保管版。2枚の版が違う場合は作業を止めて記録。']:[]),
+      '正面原画　'+label(0),'角度資料　'+label(1),
+      '同一人物　'+p.identity,'照合箇所　'+c.look,'カメラ　'+(c.shotCamera||p.camera),
+      '0.00秒　'+c.first,'共通指定　'+p.rules].join('\n');
+  }
+  function still(p,c) {
+    return [brief(p,c),'','上記2枚を参照し、0.00秒の開始画を1枚。角度資料は同じ人物の別方向。画面には一人だけ描き、参照図や説明を並べない。'].join('\n');
+  }
+  function motion(p,c,frame) {
+    return [brief(p,c),'','動画の開始フレームに使う画像は '+tag(frame)+' 1枚。原画2枚は静止画の参照と検品に使う。','人物と衣装を終わりまで維持し、同じカメラで一続きに動かす。',c.beats].join('\n');
+  }
+  function statusLabel(status) {
+    return ({archive:'記録のみ',missing:'元絵を確認',draft:'開始画待ち',review:'検品待ち',stale:'再照合',ready:'文面作成可'})[status];
+  }
+  // An approval follows the exact cut, reference metadata and first frame together.
+  async function evaluate(p,c,actualRefs,frame=null) {
+    const verified=p.refs.every((r,i)=>match(r,actualRefs?.[i]));
+    const a=c.approval;
+    let status=c.archived?'archive':!verified?'missing':!frame?(a?'stale':'draft'):'review';
+    if (!c.archived && verified && a && frame) {
+      status=match(a.file,frame) && !p.refs.some(r=>r.sha===frame.sha) &&
+        a.forShot===await signature(p,c,frame)?'ready':'stale';
+    }
+    const key=await hash(JSON.stringify([promptVersion,profile(p),cut(c),status,frame?photo(frame):null]));
+    return {id:c.id,key,status,frame,still:verified&&!c.archived?still(p,c):'',
+      video:status==='ready'?motion(p,c,frame):''};
+  }
+  function block(text) {
+    const width=Math.max(3,...Array.from(text.matchAll(/~+/g),m=>m[0].length+1));
+    const fence='~'.repeat(width);
+    return fence+'text\n'+text+'\n'+fence;
+  }
+  function report(p,c,state) {
+    const out=['# '+c.id+'　'+statusLabel(state.status),'ローカル下書き。送信・生成なし。'];
+    if (p.handoff) out.push('## 端末側の照合記録',block(p.refs.map(tag).join('\n')),
+      '文面には渡し先の保管版を指定。渡し先のファイルの同一性はこの端末では確認できません。');
+    if (state.still) out.push('## 開始画用',block(state.still));
+    else out.push('## 照合用の記録',block(brief(p,c)));
+    if (state.video) out.push('## 動画用',block(state.video));
+    else out.push('## 動きのメモ',block(c.beats),'動画依頼文は出力していません。');
+    if (c.target) out.push('## 比較専用の見せ場',block(c.target),'この絵を開始フレームに使わない。');
+    out.push('## 検品','- [ ] 正面と角度資料の版、向き、衣装\n- [ ] 0.00秒の初期状態と画角\n- [ ] 冒頭・向きが変わる瞬間・末尾で同じ人物\n- [ ] 動きの順序。最初にずれた秒と判定外の箇所を記録');
+    return out.join('\n\n')+'\n';
+  }
+  const columns='カットID\t題名\t秒数\t開始画\t照合箇所\t秒表\t比較専用';
+  const sample = '\uFEFF'+columns+'\t個別画角\r\nC010\t振り向き\t3\t左を見て立つ\t目と髪の輪郭\t0.60 一歩踏み出す|1.20 ゆっくり振り向く|3.00 静止\t1.20 横顔\t全身が入る斜め前、固定\r\n';
+  function appendTSV(p,raw) {
+    const rows=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n');
+    const header=rows.shift(),withCamera=header===columns+'\t個別画角';
+    check(withCamera||header===columns, 'ひな形と同じ見出しのUTF-8のTSVを指定してください。');
+    const cuts=p.cuts.slice();
+    for(let i=0;i<rows.length;i++){
+      if(!rows[i].trim())continue;
+      const cells=rows[i].split('\t');
+      check(cells.length>=6&&cells.length<=(withCamera?8:7), 'TSVの'+(i+2)+'行目の列数を確認してください。');
+      const [id,name,sec,first,look,beats,target='',shotCamera='']=cells;
+      check(/^\d{1,2}(?:\.\d{1,3})?$/.test(sec), 'TSVの'+(i+2)+'行目の秒数を確認してください。');
+      cuts.push({id,name,seconds:Number(sec),first,look,beats:beats.split('|').join('\n'),target,shotCamera,archived:false});
+      check(cuts.length<=maxCuts, '2,500件までに分けてください。');
+    }
+    check(cuts.length>p.cuts.length,'TSVに新しいカットがありません。');
+    const updated=project({...p,cuts});
+    check(utf8.encode(JSON.stringify(updated,null,2)+'\n').length<=8*1024*1024,'合計8 MiBまでに分けてください。');
+    return updated;
+  }
+  function delta(states,previous={format,rows:[]}) {
+    check(previous?.format===format&&Array.isArray(previous.rows)&&previous.rows.length<=maxCuts,'比較用の一覧を確認してください。');
+    const prev=new Map();
+    for(const r of previous.rows) {
+      check(r && isSha(r.key) && !prev.has(id(r.id)),'比較用の一覧に不正な行があります。');
+      prev.set(id(r.id),r.key);
+    }
+    const rows=[],changed=[],counts={};
+    for(const s of states){
+      if(prev.get(s.id)!==s.key) changed.push(s.id);
+      prev.delete(s.id);
+      rows.push({id:s.id,key:s.key,status:s.status});
+      counts[s.status]=(counts[s.status]||0)+1;
+    }
+    return {snapshot:{format,rows},changed,removed:[...prev.keys()],counts};
+  }
+  return {format,maxBytes,maxCuts,portable,check,hash,id,filename,image,match,profile,cut,project,approve,
+    evaluate,statusLabel,report,delta,tag,appendTSV,sample,refs};
+})();
+if (typeof module==='object' && module.exports) module.exports=Shotdesk;</script>
+<script>'use strict';
+(() => {
+  const K=Shotdesk, $=id=>document.getElementById(id);
+  const fields=['title','identity','camera','rules'], perCut=['id','name','seconds','shotCamera','first','look','target','beats'];
+  const marks=['looksOk','startOk','roleOk'], tabs=['still','video','record'];
+  const opening=JSON.parse($('seed').textContent);
+  $('seed').remove();
+  const defaults=()=>({format:K.format,title:'',identity:'',camera:'',rules:'',refs:[],
+    cuts:[{id:'C001',name:'',seconds:5,first:'',look:'',target:'',beats:'',archived:false}]});
+  let model=defaults(),active=0,mode='still',current=null,rev=0,dirty=false;
+  const originals=[null,null], loaded=[null,null], urls=[null,null,null];
+  const slotNames=['front','sheet','frame'], ticket=[0,0,0];
+  let frame=null;
+  // Keep only digests for offscreen starts. A newly opened project must verify files again.
+  const checked=new Map();
+  const shot=()=>model.cuts[active];
+  const seen=c=>c.approval&&checked.get(c.approval.forShot)||null;
+  const localCopy=()=>K.project(model);
+  function note(message,problem=false) {
+    $('notice').textContent=message;
+    $('notice').classList.toggle('problem',problem);
+  }
+  function error(e) { note(e.message||'操作を確認してください。',true); }
+  function safely(fn) {return async event=>{try {await fn(event);} catch(e){error(e);}};}
+  function download(name,data,type) {
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    const a=document.createElement('a');a.href=url;a.download=name;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }
+  const save=(name,value)=>download(name,JSON.stringify(value,null,2)+'\n','application/json');
+  const md=(name,text)=>download(name,text,'text/markdown;charset=utf-8');
+  function validRefs(){return model.refs.length===2 && model.refs.every((r,i)=>K.match(r,loaded[i]));}
+  function showPhoto(i,item) {
+    if (urls[i]) URL.revokeObjectURL(urls[i]);
+    const img=$(slotNames[i]);
+    urls[i]=item?URL.createObjectURL(item):null;
+    img.hidden=!item;
+    if (item) img.src=urls[i]; else img.removeAttribute('src');
+  }
+  function describeRefs() {
+    $('refText').textContent=['正面','角度'].map((name,i)=>{
+      const r=loaded[i], target=model.refs[i];
+      const seen=r?K.tag(r)+'  '+r.w+'×'+r.h:'未選択';
+      const need=target&&!K.match(target,r)?'　指定 '+K.tag(target):'';
+      return name+'　'+seen+need;
+    }).join('\n');
+    const h=model.handoff;
+    $('handoff').hidden=!h;
+    $('handoff').textContent=h?'依頼文の元絵　'+h.keeper+'保管版　正面 '+h.tags[0]+' ／ 角度 '+h.tags[1]+'。先方で要照合。':'';
+    $('restore').hidden=validRefs()||!opening.project||!opening.project.refs.every((r,i)=>K.match(r,model.refs[i]));
+    $('transfer').disabled=!validRefs();
+    $('pin').disabled=validRefs()||!loaded.every(Boolean)||model.cuts.some(c=>c.archived);
+  }
+  function clearChecks() { for(const k of marks) $(k).checked=false; $('approve').disabled=true; }
+  function forgetFrame() {
+    ticket[2]++; frame=null; showPhoto(2,null); clearChecks();
+    $('frameFile').value='';
+  }
+  let page=0;
+  function rail(focus=true) {
+    $('count').textContent=model.cuts.length+' 件';
+    const term=$('search').value.toLowerCase().trim(), list=$('list');
+    list.replaceChildren();
+    const frag=document.createDocumentFragment();
+    const matches=[],size=50;
+    model.cuts.forEach((c,i)=>{
+      if (!term||(c.id+' '+c.name).toLowerCase().includes(term))matches.push(i);
+    });
+    const last=Math.max(0,Math.ceil(matches.length/size)-1);
+    if(focus)page=Math.max(0,Math.floor(matches.indexOf(active)/size));
+    page=Math.max(0,Math.min(page,last));
+    $('pages').hidden=!last;
+    $('pageNum').textContent=(page+1)+' / '+(last+1);
+    $('prevPage').disabled=!page;$('nextPage').disabled=page===last;
+    if(!matches.length) {const n=document.createElement('small');n.textContent='該当なし';frag.append(n);}
+    for(const i of matches.slice(page*size,(page+1)*size)){
+      const c=model.cuts[i];
+      const b=document.createElement('button'),n=document.createElement('small'),t=document.createElement('strong');
+      n.textContent=c.id+(c.archived?'　記録':'');t.textContent=c.name||'新しいカット';
+      b.setAttribute('aria-current',String(i===active));
+      b.append(n,t);
+      b.onclick=()=>{if(active!==i) select(i);};
+      frag.append(b);
+    }
+    list.append(frag);
+  }
+  function renderText() {
+    const status=current?.status, locked=status==='archive', ready=status==='ready';
+    $('badge').textContent=status?K.statusLabel(status):'下書き';
+    $('badge').dataset.state=status||'pending';
+    $('removeCut').disabled=shot().archived||model.cuts.length<2;
+    $('frameFile').disabled=shot().archived;
+    $('gates').disabled=!frame||!['stale','review'].includes(status);
+    $('approve').disabled=$('gates').disabled||!marks.every(k=>$(k).checked);
+    $('video').disabled=!ready;
+    $('still').disabled=!current?.still;
+    $('record').disabled=!current;
+    $('saveCut').disabled=!current;
+    if (mode==='video'&&!ready)mode='record';
+    if (mode==='still'&&current&&!current.still)mode='record';
+    for(const key of tabs)$(key).setAttribute('aria-pressed',String(key===mode));
+    $('result').value=current?(mode==='record'?K.report(model,shot(),current):current[mode]):'';
+    $('copyText').disabled=!$('result').value;
+    $('frameNote').textContent=frame?K.tag(frame):shot().archived?'完了した記録です。元のカットは保持します。':
+      ready?'照合済み　'+K.tag(seen(shot()))+'　再表示には同じ画像を選択。':
+      shot().approval?'再確認する開始画　'+K.tag(shot().approval.file):'検品済みの一枚だけを動画の先頭に使います。';
+    $('help').textContent=locked?'新しい案は「複製して作成」で別のカットにします。':
+      ready?'承認はこの原画、文面、開始画の組み合わせに限ります。送信は行いません。':
+      status==='stale'?'前の承認を使えません。開始画と指定を再照合してください。':
+      status==='missing'?'原画2枚を選び、版を照合してください。':
+      '元絵と秒表を確認してから、開始画を選んでください。';
+  }
+  async function refresh() {
+    const step=++rev;
+    $('heading').textContent=shot().name||'新しいカット';
+    $('work').textContent=(model.title||'作品名未設定')+'　/　'+shot().id+'　/　'+(shot().seconds||'–')+' s';
+    current=null;describeRefs();renderText();
+    try {
+      const profile=K.profile(model), c=K.cut(shot());
+      K.check(!model.cuts.some((v,i)=>i!==active&&v.id.toLowerCase()===c.id.toLowerCase()),'カットIDが重複しています。選び直してください。');
+      if(shot().approval)c.approval=shot().approval;
+      const r=await K.evaluate(profile,c,loaded,frame||seen(c));
+      if (step!==rev) return;
+      if(r.status==='ready'&&frame)checked.set(c.approval.forShot,frame);
+      current=r;
+      if (!r.still)mode='record';
+      renderText();
+      if(dirty)note('編集中です。「作業を保存」でプロジェクトのJSONをダウンロードできます。');
+    } catch(e) {
+      if (step===rev) { $('badge').dataset.state='incomplete';$('help').textContent=e.message; }
+    }
+  }
+  function select(i) {
+    active=i;forgetFrame();
+    const fixed=model.cuts.some(c=>c.archived);
+    for(const k of fields){$(k).value=model[k];$(k).readOnly=fixed;}
+    for(const k of perCut){$(k).value=String(shot()[k]??'');$(k).readOnly=shot().archived;}
+    mode=shot().archived?'record':'still';rail();refresh();
+  }
+  function setModel(p) {
+    ticket[0]++;ticket[1]++;
+    checked.clear();model=p;dirty=false;$('search').value='';
+    $('common').open=!p.title;
+    $('diffNote').textContent='比較すると、変更したカットだけをまとめて書き出せます。';
+    select(0);
+  }
+  function okToOpen(){return !dirty||confirm('未保存の変更があります。保存せずに開きますか？');}
+  function updateField(k,common){
+    if($(k).readOnly)return;
+    (common?model:shot())[k]=k==='seconds'?Number($(k).value):$(k).value;
+    dirty=true;clearChecks();
+    if (k==='id'||k==='name')rail();
+    refresh();
+  }
+  for(const k of fields)$(k).oninput=()=>updateField(k,true);
+  for(const k of perCut)$(k).oninput=()=>updateField(k,false);
+  for(const k of marks)$(k).onchange=renderText;
+  for(const k of tabs)$(k).onclick=()=>{mode=k;renderText();};
+  $('search').oninput=()=>{page=0;rail(false);};
+  $('prevPage').onclick=()=>{page--;rail(false);};
+  $('nextPage').onclick=()=>{page++;rail(false);};
+  $('copyCut').onclick=safely(()=>{
+    K.check(model.cuts.length<K.maxCuts,'別のプロジェクトに分けてください。');
+    const c=K.cut(shot());let i=model.cuts.length+1;
+    const ids=new Set(model.cuts.map(v=>v.id.toLowerCase()));
+    do { c.id='C'+String(i++).padStart(3,'0'); } while(ids.has(c.id.toLowerCase()));
+    c.name=c.name.slice(0,74)+' 新案';c.archived=false;
+    model.cuts.push(c);dirty=true;$('search').value='';select(model.cuts.length-1);$('name').focus();
+  });
+  $('removeCut').onclick=()=>{
+    if(shot().archived||model.cuts.length<2||!confirm('選択したカットを作業中の一覧から削除しますか？'))return;
+    if(shot().approval)checked.delete(shot().approval.forShot);
+    model.cuts.splice(active,1);dirty=true;$('search').value='';select(Math.max(active-1,0));
+  };
+  $('clear').onclick=()=>{
+    if(!okToOpen())return;
+    for(let i=0;i<2;i++){originals[i]=null;loaded[i]=null;showPhoto(i,null);}
+    setModel(defaults());note('新しい作品です。正面と角度資料を選んで「この2枚を登録」を押してください。');
+  };
+  $('pin').onclick=safely(()=>{
+    K.check(!model.cuts.some(c=>c.archived),'記録を保持します。別の作品は「新規」を選んでください。');
+    const refs=K.refs(loaded);
+    if(model.refs.length&&!confirm('元絵の版を変更します。すべての開始画を再照合してください。'))return;
+    checked.clear();model.refs=refs;delete model.handoff;
+    for(const c of model.cuts)delete c.approval;
+    dirty=true;forgetFrame();mode='still';refresh();
+  });
+  async function installPhoto(i,file) {
+    const seq=++ticket[i];
+    K.check(file.size<=K.maxBytes,'画像は1枚12 MiBまでです。');
+    const bytes=new Uint8Array(await file.arrayBuffer()), r=await K.image(file.name,bytes);
+    const url=URL.createObjectURL(file);
+    try{
+      const probe=new Image();probe.src=url;await probe.decode();
+      K.check(probe.naturalWidth===r.w&&probe.naturalHeight===r.h,'画像の向きと寸法を確認してください。');
+    } finally {URL.revokeObjectURL(url);}
+    if(seq!==ticket[i])return;
+    if(i<2){originals[i]=file;loaded[i]=r;}else frame=r;
+    showPhoto(i,file);clearChecks();await refresh();
+    if(i<2&&model.refs[i]&&!K.match(model.refs[i],r))note('指定版と異なります。原画は自動で差し替えません。',true);
+  }
+  slotNames.forEach((name,i)=>{
+    $(name+'File').onchange=safely(async e=>{
+      const file=e.target.files[0];e.target.value='';if(!file)return;
+      if(i===2){if(shot().approval)checked.delete(shot().approval.forShot);forgetFrame();}
+      else {originals[i]=null;loaded[i]=null;showPhoto(i,null);}
+      clearChecks();refresh();
+      await installPhoto(i,file);
+    });
+  });
+  $('approve').onclick=safely(async()=>{
+    const step=rev;
+    K.check(marks.every(k=>$(k).checked)&&validRefs()&&frame,'開始画を検品してください。');
+    const a=await K.approve(model,shot(),frame);
+    if(rev!==step||!marks.every(k=>$(k).checked))return;
+    shot().approval=a; dirty=true; mode='video';await refresh();
+    note('開始画を承認しました。「作業を保存」で承認記録を残せます。自動送信はありません。');
+  });
+  $('example').onclick=()=>download('cuts.tsv',K.sample,'text/tab-separated-values;charset=utf-8');
+  $('tableFile').onchange=safely(async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    K.check(f.size<=8*1024*1024,'表は8 MiB以内に分けてください。');
+    const text=await f.text(),replaceBlank=model.cuts.length===1&&!shot().name&&!shot().first&&!shot().shotCamera&&!shot().beats&&!shot().look&&!shot().target;
+    const p=replaceBlank?{...K.profile(model),cuts:[]}:localCopy(),start=p.cuts.length;
+    const updated=K.appendTSV(p,text);
+    model=updated;dirty=true;$('search').value='';select(start);
+    note((updated.cuts.length-start)+'件を追加しました。下書きは送信されません。');
+  });
+  async function readJson(e){
+    const f=e.target.files[0];e.target.value='';
+    if(!f)return null;
+    K.check(f.size<=8*1024*1024,'JSONは8 MiBまでです。');
+    return JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+  }
+  $('loadProject').onchange=safely(async e=>{
+    const raw=await readJson(e);if(!raw||!okToOpen())return;
+    const p=K.project(raw);setModel(p);
+    note(validRefs()?'プロジェクトを開きました。保存済みの承認は開始画を再選択すると照合できます。':'指定の原画2枚を選択してください。');
+  });
+  $('saveProject').onclick=safely(()=>{
+    const p=localCopy();
+    const text=JSON.stringify(p,null,2)+'\n';
+    K.check(new Blob([text]).size<=8*1024*1024,'8 MiB以内になるように作品を分けてください。');
+    save('project.json',p);dirty=false;
+    note('JSONをダウンロードしました。画像は組み込まれません。開始画は first フォルダに保管してください。');
+  });
+  function base64(file) {
+    return new Promise((resolve,reject)=>{
+      const r=new FileReader();
+      r.onload=()=>resolve(r.result.slice(r.result.indexOf(',')+1));
+      r.onerror=()=>reject(new Error('元絵を読み出せませんでした。'));
+      r.readAsDataURL(file);
+    });
+  }
+  $('transfer').onclick=safely(async()=>{
+    const step=rev,p=localCopy(),pictures=[];
+    K.check(validRefs(),'指定の原画2枚を確認してください。');
+    K.check(new Blob([JSON.stringify(p,null,2)+'\n']).size<=8*1024*1024,'8 MiB以内になるように作品を分けてください。');
+    for(const f of originals)pictures.push(await base64(f));
+    K.check(step===rev,'編集中の変更を反映してやり直してください。');
+    download('Shotdesk-private.html',K.portable(opening.shell,p,pictures),'text/html;charset=utf-8');
+    dirty=false;
+    note('本人用HTMLを保存しました。画像が入っています。開始画だけは別に移し、選び直してください。');
+  });
+  $('copyText').onclick=safely(async()=>{
+    const message=$('result').value;
+    try {await navigator.clipboard.writeText(message);note('文章をコピーしました。');}
+    catch { $('result').focus();$('result').select();note('文面を選択しました。キーボードのコピー操作を使ってください。'); }
+  });
+  $('saveCut').onclick=safely(()=>{
+    if(!current)return;
+    const c=localCopy().cuts[active];md(c.id+'.md',K.report(model,c,current));
+  });
+  async function batch(which,previous) {
+    const step=rev,p=localCopy(),rows=[],body=[];
+    K.check(validRefs(),'元絵を照合してください。');
+    for(const c of p.cuts) {
+      rows.push(await K.evaluate(p,c,loaded,c.id===shot().id&&frame?frame:seen(c)));
+    }
+    if(step!==rev)throw new Error('編集中の変更を反映してやり直してください。');
+    const delta=K.delta(rows,previous);
+    if(which==='snapshot'){save('index.json',delta.snapshot);note('比較用の一覧を保存しました。');return;}
+    const ids=new Set(delta.changed);
+    for (let i=0;i<rows.length;i++) if(ids.has(rows[i].id))body.push(K.report(p,p.cuts[i],rows[i]));
+    $('diffNote').textContent='書き出し '+ids.size+'件 / 削除 '+delta.removed.length+'件。開始画を照合していないカットは検品用です。';
+    if(body.length||delta.removed.length)md(previous?'changes.md':'shots.md',
+      (delta.removed.length?'削除したカット　'+delta.removed.join('、')+'\n\n':'')+body.join('\n---\n\n'));
+    else note('前回からの変更はありません。');
+  }
+  $('compare').onchange=safely(async e=>{const prev=await readJson(e);if(prev)await batch('compare',prev);});
+  $('snapshot').onclick=safely(()=>batch('snapshot'));
+  $('exportAll').onclick=safely(()=>batch('all'));
+  window.addEventListener('beforeunload', e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+  async function restore() {
+    const p=model;
+    if(!opening.project||!opening.project.refs.every((r,i)=>K.match(r,p.refs[i])))return;
+    for(let i=0;i<2;i++){
+      if(p!==model)return;
+      const r=p.refs[i],raw=atob(opening.pictures[i]);
+      const data=new Uint8Array(raw.length);
+      for(let j=0;j<raw.length;j++)data[j]=raw.charCodeAt(j);
+      const file=new File([data],r.file,{type:/\.png$/i.test(r.file)?'image/png':'image/jpeg'});
+      await installPhoto(i,file);
+    }
+    if(validRefs()) note('原画2枚を照合しました。画像入りのHTMLは本人用です。通信・投稿・自動生成はありません。');
+  }
+  $('restore').onclick=safely(restore);
+  async function open() {
+    setModel(opening.project?K.project(opening.project):defaults());
+    if(!opening.project) {note('正面と角度資料を選んで登録し、共通設定を記入してください。すべて端末内で処理します。');return;}
+    await restore();
+  }
+  return open().catch(error);
+})();</script>
+</body>
+</html>
